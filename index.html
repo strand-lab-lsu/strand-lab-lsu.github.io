@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>STRAND Lab</title>
+<meta name="claude:search" content="Website of STRAND Lab, a joint radiation biophysics lab at Louisiana State University, led by Marta Missiaggia and Francesco G. Cordoni. Covers microdosimetry, radiation transport and stochastic radiobiological modeling, with two interactive figures, a searchable publication list, people, funding and contact details. Dark teal and white with yellow particle tracks and salmon pink accents and light type.">
+<meta name="description" content="A joint LSU lab on experimental and computational radiation transport, microdosimetry, and mathematical modeling of radiation damage.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%23022e36%22/%3E%3Cg%20transform=%22translate(6.4%206.4)%20scale(.8)%22%3E%3Cpath%20d=%22M43.31%2015.23A12.2%2012.2%200%201%200%2024.16%2029.15%22%20fill=%22none%22%20stroke=%22%23ffffff%22%20stroke-width=%226.4%22/%3E%3Ccircle%20cx=%2243.31%22%20cy=%2215.23%22%20r=%223.2%22%20fill=%22%23ffffff%22/%3E%3Cpath%20d=%22M20.69%2048.77A12.2%2012.2%200%201%200%2039.84%2034.85%22%20fill=%22none%22%20stroke=%22%23ffffff%22%20stroke-width=%226.4%22/%3E%3Ccircle%20cx=%2220.69%22%20cy=%2248.77%22%20r=%223.2%22%20fill=%22%23ffffff%22/%3E%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%225%22%20fill=%22%23ffd83d%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
+<style>
+/* Colours: dark teal fields, yellow tracks, white pages. Change them here. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#03171b);--ink:light-dark(#06242a,#e8f2f3);--soft:light-dark(#48636a,#9ebbc0);--deep:light-dark(#022e36,#052a31);--cell:#0c5964;--dust:#ff9f94;--nuc:light-dark(#022e36,#0c5964);--link:light-dark(#07606c,#86d2dc);--line:light-dark(#cbdbde,#1f444b);--gold:#ffd83d;--pink:#ff9f94;--tint:light-dark(#ffc9c1,#5a2f33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:300;line-height:1.08;letter-spacing:-.022em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,54px)}h3{font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em}p{margin:0;max-width:66ch}a{color:var(--link);text-underline-offset:3px}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,3vw,32px)}section{padding-block:clamp(72px,10vw,136px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 2px var(--deep)}
+button,input{font:inherit;color:inherit}input[type=range]{width:100%;height:44px;accent-color:var(--gold);margin:0}
+.b{min-height:44px;padding:8px 16px;border:1px solid var(--line);background:transparent;border-radius:99px;cursor:pointer;transition:border-color .2s,background .2s}.b:hover{border-color:currentColor}.b[hidden]{display:none}.b[aria-pressed=true]{background:var(--nuc);border-color:var(--nuc);color:#fff}header .b{border-color:#4a8c96}header .b[aria-pressed=true]{background:#fff;border-color:#fff;color:#022e36}
+output,.n{font-variant-numeric:tabular-nums}.note{font-size:15px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--deep);color:#fff}header .note{color:#b0d1d6}header .ctl b{font-weight:500}nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-block:20px}
+nav b svg{width:38px;height:38px;margin-left:-10px}nav b{display:flex;align-items:center;gap:8px;letter-spacing:.02em;font:500 20px "Hanken Grotesk",sans-serif;margin-right:auto}nav a{color:#fff;font-size:16px;text-decoration:none;padding-block:10px}nav a{border-bottom:2px solid transparent;transition:color .2s,border-color .2s}nav a:hover,nav a:focus-visible{color:var(--pink);border-color:var(--pink)}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 72px;align-items:end;padding-block:clamp(28px,5vw,64px) 40px}.top p{color:#d0e5e8}
+h1{color:var(--pink);font-size:clamp(38px,5.4vw,64px);line-height:1.04}#slide{display:block;width:100%;height:clamp(260px,42vh,440px)}
+.ctl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px 40px;padding-block:20px 28px;align-items:start}
+.ctl .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ctl b{font-weight:600}
+@media(max-width:800px){.top,.ctl{grid-template-columns:minmax(0,1fr)}nav b{width:100%}nav{gap:0 14px}nav a{font-size:15px}}
+</style>
+<header>
+<nav class="w" aria-label="Main"><b><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M43.31 15.23A12.2 12.2 0 1 0 24.16 29.15" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="43.31" cy="15.23" r="3.2" fill="currentColor"/><path d="M20.69 48.77A12.2 12.2 0 1 0 39.84 34.85" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="20.69" cy="48.77" r="3.2" fill="currentColor"/><circle cx="32" cy="32" r="5" fill="var(--gold)"/></svg>STRAND Lab</b><a href="#research">Research</a><a href="#model">Model</a><a href="#publications">Publications</a><a href="#people">People</a><a href="#contact">Contact</a></nav>
+<div class="w top"><h1>We study why the same radiation dose can do different damage</h1>
+<p>STRAND, the Stochastic Radiation Biophysics and Modeling lab, is a joint lab at Louisiana State University. We measure and simulate how radiation deposits energy at the scale of a cell, and build the mathematics that turns those deposits into DNA damage, cell survival and clinical outcome.</p></div>
+<canvas id="slide" role="img" aria-label="Simulated view along the beam: cell nuclei with particle tracks passing through them as dots"></canvas>
+<div class="w ctl">
+<div><b>Radiation, by linear energy transfer</b><div class="row" id="lets">
+<button class="b" data-l="1" aria-pressed="false">1 keV/µm</button><button class="b" data-l="10" aria-pressed="false">10 keV/µm</button><button class="b" data-l="100" aria-pressed="true">100 keV/µm</button></div><p class="note" id="lname" style="margin-top:8px"></p></div>
+<div><label for="dose"><b>Average dose: <output id="dv"></output></b></label><input type="range" id="dose" min="0.5" max="3" step="0.1" value="1"></div>
+<p id="read" aria-live="polite"></p>
+</div></header>
+<div class="w"><p class="note" style="padding-top:14px;max-width:100ch">Looking along the beam at nuclei 10 µm across; each dot is one particle track. Tracks land at random at the fluence that gives the chosen average dose in water. Simplified: one LET, flat nuclei, no delta rays.</p></div>
+
+<style>
+.r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;margin-top:40px}
+.r article{border-top:1px solid var(--line);padding-block:28px 48px;display:grid;gap:10px;align-content:start}
+.r h3{font-size:clamp(42px,6vw,76px);font-weight:300;line-height:1.05;letter-spacing:-.035em}
+.r ul{margin:4px 0 0;padding-left:20px}.r li{margin-block:5px}
+@media(max-width:760px){.r{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="research"><div class="w"><h2>From particle track to patient</h2>
+<div class="r">
+<article><h3>Measure</h3><p>We use tissue-equivalent proportional counters and hybrid detectors to record energy deposition event by event, inside and outside the treatment field.</p>
+<ul><li><a href="https://doi.org/10.1002/mp.70761">Helium beam</a> at 160 MeV/u, in-field and out-of-field</li><li><a href="https://doi.org/10.1016/j.ijrobp.2022.11.037">Clinical protons</a>, where radiation quality peaks at the beam-edge penumbra</li><li><a href="https://doi.org/10.3389/fphy.2020.578444">HDM</a>, a hybrid microdosimeter that also tracks each particle</li></ul></article>
+<article><h3>Simulate</h3><p>Monte Carlo codes built on Geant4 connect the beam to the micrometer and nanometer scales, where detectors and DNA respond.</p>
+<ul><li><a href="https://doi.org/10.1088/1361-6560/ad1d66">MONAS</a>, a TOPAS extension from microdosimetric spectra to survival and RBE</li><li><a href="https://doi.org/10.1016/j.ijrobp.2026.09.007">Proton minibeams</a>, from peak-to-valley spectra to normal-tissue complication</li><li><a href="https://doi.org/10.1016/j.compbiomed.2025.111330">Nano to micro</a>, clustering double-strand breaks into cell-level damage</li></ul></article>
+<article><h3>Model</h3><p>The Generalized Stochastic Microdosimetric Model, GSM², follows the probability of every damage state in a nucleus, without assuming that lesions are Poisson-distributed.</p>
+<ul><li><a href="https://doi.org/10.1088/1361-6560/ad9dab">Validated</a> for protons, helium and carbon from 1 to over 300 keV/µm</li><li><a href="https://doi.org/10.1016/j.radonc.2025.110895">MS-GSM²</a> adds radiation chemistry for ultra-high dose rates (FLASH)</li><li><a href="https://arxiv.org/abs/2604.27630">Agent-based GSM²</a> brings in cell cycle, dose rate and fractionation</li></ul></article>
+<article><h3>Predict</h3><p>We use interpretable machine learning where mechanism runs out, and test what radiation quality adds to clinical prediction.</p>
+<ul><li><a href="https://doi.org/10.1088/1361-6560/acc71e">ANAKIN</a>, trained and tested on 513 cell-survival experiments</li><li><a href="https://doi.org/10.3389/frai.2026.1807677">Multi-scale deep learning</a>, comparing nano, micro and LET descriptors</li><li><a href="https://doi.org/10.1016/j.radonc.2026.111522">Oral mucositis constraints</a> specific to proton therapy</li></ul></article>
+</div></div></section>
+
+<style>
+#latest{background:var(--tint)}#latest h3 a{text-decoration:none}#latest h3 a:hover{text-decoration:underline}.l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin-top:32px}.l article{display:grid;gap:10px;align-content:start}.l h3 a{color:var(--ink)}#latest .note{color:var(--ink)}
+@media(max-width:860px){.l{grid-template-columns:minmax(0,1fr)}}
+</style>
+<!-- LATEST: replace the oldest item when there is news. -->
+<section id="latest"><div class="w"><h2>Latest</h2><div class="l">
+<article><p class="note">December 2026, Int. J. Radiat. Oncol. Biol. Phys.</p><h3><a href="https://doi.org/10.1016/j.ijrobp.2026.09.007">What drives tissue sparing in proton minibeams</a></h3><p>Extending GSM² to whole tissues links sparing to the peak-to-valley dose ratio and to how serially an organ is organized.</p></article>
+<article><p class="note">November 2026, Medical Physics</p><h3><a href="https://doi.org/10.1002/mp.70761">Microdosimetry of a clinical-energy helium beam</a></h3><p>Measured spectra in and out of the field, compared with OpenTOPAS and fed into two radiobiological models.</p></article>
+<article><p class="note">June 2026, Radiotherapy and Oncology</p><h3><a href="https://doi.org/10.1016/j.radonc.2026.111522">Proton-specific limits for oral mucositis</a></h3><p>Dose-volume constraints that include radiation quality, from 173 head and neck patients treated with protons or photons.</p></article>
+</div><p style="margin-top:32px"><a href="#publications">See all publications</a></p></div></section>
+
+<style>
+#model{background:var(--deep);color:#fff}#model .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 64px;align-items:center}
+#model .note{color:#b0d1d6}#model dl{margin:22px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px}#model dt{font:400 19px "Hanken Grotesk",sans-serif;white-space:nowrap}#model dd{margin:0}
+#model input{accent-color:var(--gold)}#gsm{width:100%;height:340px;display:block}#gsm text{fill:#d0e5e8;font-size:14px}
+#surv{font:300 64px/1 "Hanken Grotesk",sans-serif;color:var(--gold);letter-spacing:-.03em;margin-right:6px}#model .b{border-color:#4a8c96}
+@media(max-width:860px){#model .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="model"><div class="w g"><div><h2>GSM² in one figure</h2>
+<p style="margin-top:16px">Each line is the number of repairable lesions X in one cell. Three random events compete, and a single lethal lesion Y kills the cell.</p>
+<dl><dt>X → ∅</dt><dd>repaired</dd><dt>X → Y</dt><dd>becomes lethal</dd><dt>X + X → Y</dt><dd>two lesions combine into a lethal one</dd></dl>
+<label for="x0">Average initial lesions per cell: <output id="xv"></output></label><input type="range" id="x0" min="2" max="24" value="10">
+<button class="b" id="again">Run again</button></div>
+<div><p><span id="surv" class="n"></span> of 2,000 simulated cells survive</p><svg id="gsm" role="img" aria-label="Lesion number against time for 40 simulated cells"></svg>
+<p class="note">40 cells shown. Pink lines end in a dot when the cell gains a lethal lesion; yellow lines are survivors. Rates are illustrative, not fitted to a cell line. <a style="color:#fff" href="https://doi.org/10.1103/PhysRevE.103.012412">Main formulation, Phys. Rev. E 2021</a></p></div></div></section>
+
+<style>
+.f{display:flex;flex-wrap:wrap;gap:8px;margin-block:24px 8px}.f input{flex:1 1 240px;min-height:44px;font-size:16px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--bg);padding-inline:20px}
+.y{display:grid;grid-template-columns:150px minmax(0,1fr);border-top:1px solid var(--line);padding-top:24px;margin-top:28px}.y h3{font-size:34px;font-weight:300}
+.y ul{list-style:none;margin:0;padding:0}.y li{padding-bottom:26px}.y li a{font-weight:500;font-size:18px;line-height:1.35;color:var(--ink);text-decoration:none;display:inline-block;margin-bottom:4px}.y li a:hover{color:var(--link);text-decoration:underline}.y li p{font-size:15.5px;color:var(--soft);max-width:none}.y li b{color:var(--ink);font-weight:600}
+@media(max-width:640px){.y{grid-template-columns:minmax(0,1fr);gap:10px}}
+</style>
+<section id="publications"><div class="w"><h2>Publications</h2>
+<div class="f" id="tags"></div><div class="f" style="margin-top:0"><input id="q" type="search" placeholder="Search title, author or journal" aria-label="Search publications"></div>
+<p class="note" id="count" aria-live="polite"></p><div id="pubs"></div><button class="b" id="more" style="margin-top:8px"></button></div></section>
+
+<style>
+#people{padding-top:0}.p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;margin-top:36px}.p article{display:grid;gap:12px;align-content:start}.p h3{font-size:clamp(30px,3.4vw,40px);font-weight:300;letter-spacing:-.02em}.p p b{font-weight:500}
+.team{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}.team li{border-top:2px solid var(--pink);padding-top:10px}.team b{display:block;font:400 21px/1.25 "Hanken Grotesk",sans-serif}
+.co{margin-top:clamp(56px,8vw,88px)}.co p{margin-top:12px}#al{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 32px}#al[hidden]{display:none}#al b{display:block}
+#co{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(136px,30%),1fr));gap:22px 12px;margin-top:32px;padding-bottom:26px}
+#co button{border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;align-content:start;gap:7px;text-align:center;line-height:1.25;border-radius:8px}#co button:nth-child(even){transform:translateY(24px)}
+#co svg{width:min(100%,104px);aspect-ratio:1;display:block;transition:scale .2s}#co circle:first-child{fill:var(--cell)}#co button:hover svg{scale:1.08}#co button:hover b{text-decoration:underline}#co span{font-size:14px}#co b{display:block;font-size:16px;font-weight:500}#co span{color:var(--soft)}#co span b{color:var(--ink)}
+#people .note{color:var(--ink)}
+@media(max-width:760px){#co{row-gap:44px}.p{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="people"><div class="w"><h2>People</h2>
+<div class="p">
+<article><h3>Marta Missiaggia</h3><p><b>Assistant Professor, Physics &amp; Astronomy, LSU</b></p>
+<p>Radiation physicist working on microdosimetry, detectors and biophysical modeling for proton and ion therapy. PhD in Physics, University of Trento, 2022; then postdoctoral work at Centro Ricerche Enrico Fermi, Rome, and the University of Miami.</p>
+<p><b>Interests:</b> experimental microdosimetry, radiation quality, Monte Carlo transport, biophysical modeling, AI for outcome prediction</p>
+<p><a href="https://www.lsu.edu/physics/people/faculty/missiaggia.php">LSU profile</a></p>
+<ul class="team"><li><b>Dat Tran</b>Postdoctoral researcher</li><li><b>Sean Sullivan</b>Master's student</li></ul></article>
+<article><h3>Francesco G. Cordoni</h3><p><b>Assistant Professor of Computational Modeling, Civil &amp; Environmental Engineering, LSU</b></p>
+<p>Mathematician working on stochastic processes, multiscale modeling and scientific machine learning, with radiation-induced damage as a central application. PhD in Mathematics, University of Trento, 2016.</p>
+<p><b>Interests:</b> stochastic differential equations, interacting particle systems, neural operators and surrogates, uncertainty quantification, digital twins</p>
+<p><a href="https://www.lsu.edu/eng/cee/people/cordoni.php">LSU profile</a></p>
+<ul class="team"><li><b>Nicola Baggio</b>Graduate student</li><li><b>Konstantinos Kostakis</b>Graduate student</li></ul></article>
+<!-- ADD GROUP MEMBERS: copy one <li>…</li> in the team list under the right PI. -->
+</div>
+<div class="co"><h2 id="coh">Collaborators</h2><p>Each nucleus is a colleague, and each yellow track is a paper, editorial or letter that one or both of us wrote with them. Select a nucleus to see the list.</p>
+<ul id="al" hidden></ul><div id="co"></div><p id="rest"></p></div>
+</div></section>
+
+<style>
+.fund{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px}.fund ul{list-style:none;margin:0;padding:0}.fund li{border-top:1px solid var(--line);padding-block:20px 26px}.fund li b{font-size:20px;font-weight:400;display:block;line-height:1.3}
+#contact{background:var(--deep);color:#fff}#contact a{color:var(--pink)}.c{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px 64px}.c ul{padding-left:20px;margin:18px 0 0}.c li{margin-block:8px;max-width:60ch}.c address{font-style:normal;display:grid;gap:22px}
+footer{background:var(--deep);color:#b0d1d6;font-size:15px;padding-block:0 32px}
+@media(max-width:760px){.fund,.c{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="projects" style="padding-top:0"><div class="w fund"><h2>Projects and community</h2><ul>
+<li><b>Stochastic particle-based anomalous reaction-diffusion models for radiation therapy</b>PRIN 2022 PNRR. PI: Cordoni</li>
+<li><b>Towards Genomic Adjusted Particle Therapy</b>INFN. PI: Cordoni</li>
+<li><b>Sex differences in chromosomal aberrations in lymphocytes exposed to galactic cosmic radiation</b>ESA-IBPER. PI: Cordoni</li>
+<li><b>International Workshop on Microdosimetry for Particle Therapy</b>We co-authored the editorials for the <a href="https://doi.org/10.1002/pro6.70054">third</a> and <a href="https://doi.org/10.1002/pro6.70118">fourth</a> workshops, the latest held on 8 June 2026.</li>
+</ul></div></section>
+
+<section id="contact"><div class="w c"><div><h2>Work with us</h2><p style="margin-top:16px">We would like to hear from groups who have:</p>
+<ul><li>a beam or radiation field that needs microdosimetric characterization</li><li>cell-survival or DNA-damage data to test models against, especially at high LET, high dose rate or low oxygen</li><li>clinical cohorts where radiation quality may explain toxicity</li><li>mathematical or machine-learning methods looking for a hard biological problem</li></ul></div>
+<address><div><h3>Experiments, microdosimetry, transport</h3>Marta Missiaggia<br><a href="mailto:Marta.Missiaggia@lsu.edu">Marta.Missiaggia@lsu.edu</a><br>225-578-3006<br>459-A Nicholson Hall, Baton Rouge, LA 70803</div>
+<div><h3>Mathematical and computational modeling</h3>Francesco G. Cordoni<br><a href="mailto:francesco.cordoni@lsu.edu">francesco.cordoni@lsu.edu</a><br>225-578-2698<br>Patrick F. Taylor Hall, Baton Rouge, LA 70803</div></address></div></section>
+<footer><div class="w">STRAND Lab: Stochastic Radiation Biophysics and Modeling, Louisiana State University</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+
+/* ---------- Beam's-eye view ---------- */
+const names={1:'Similar to high-energy protons entering the body',10:'Similar to protons near the end of their range',100:'Similar to carbon ions near the Bragg peak'};
+let L=100;const cv=$('slide'),R=5,AREA=Math.PI*R*R;
+function slide(){
+  const D=+$('dose').value,W=cv.clientWidth,H=cv.clientHeight,k=Math.min(devicePixelRatio||1,2),s=W<700?6.5:8.5;
+  if(!W)return;cv.width=W*k;cv.height=H*k;const c=cv.getContext('2d');c.scale(k,k);
+  const probe=n=>{const e=document.createElement('i');e.style.color=`var(${n})`;document.body.append(e);const v=getComputedStyle(e).color;e.remove();return v};
+  const nuc=probe('--cell'),str=probe('--dust'),w=W/s,h=H/s,r=rng(7),cells=[];
+  const px=14.5,py=12.6;for(let j=0;j*py<h+py;j++)for(let i=0;i*px<w+px;i++)cells.push({x:i*px+(j%2?px/2:0)+(r()-.5)*3,y:j*py+2+(r()-.5)*2,n:0});
+  const g=.25,gw=Math.ceil(w/g)+1,gh=Math.ceil(h/g)+1,id=new Int16Array(gw*gh).fill(-1);
+  cells.forEach((q,i)=>{for(let y=Math.max(0,Math.ceil((q.y-R)/g));y<=Math.min(gh-1,(q.y+R)/g);y++)for(let x=Math.max(0,Math.ceil((q.x-R)/g));x<=Math.min(gw-1,(q.x+R)/g);x++)if((x*g-q.x)**2+(y*g-q.y)**2<=R*R)id[y*gw+x]=i});
+  const flu=D/(.1602*L),N=Math.round(flu*w*h),ins=[],out=[];           // D[Gy] = 0.1602 * LET[keV/um] * fluence[1/um2]
+  for(let i=0;i<N;i++){const x=r()*w,y=r()*h,q=id[Math.round(y/g)*gw+Math.round(x/g)];if(q>=0){cells[q].n++;ins.push(x,y)}else out.push(x,y)}
+  c.fillStyle=nuc;for(const q of cells){c.beginPath();c.arc(q.x*s,q.y*s,R*s,0,7);c.fill()}
+  const d=.62*L**.36,dots=(a,f,al)=>{c.fillStyle=f;c.globalAlpha=al;for(let i=0;i<a.length;i+=2)if(L<5)c.fillRect(a[i]*s,a[i+1]*s,1.2,1.2);else{c.beginPath();c.arc(a[i]*s,a[i+1]*s,d,0,7);c.fill()}c.globalAlpha=1};
+  dots(out,str,L<5?.5:.95);dots(ins,'#ffd83d',1);
+  const full=cells.filter(q=>q.x>R&&q.y>R&&q.x<w-R&&q.y<h-R).map(q=>q.n*.1602*L/AREA),m=flu*AREA;
+  $('dv').textContent=D.toFixed(1)+' Gy';$('lname').textContent=names[L];
+  $('read').innerHTML=`<b>About ${m<10?m.toFixed(1):Math.round(m)} tracks per nucleus.</b> Individual nuclei in this view receive from ${Math.min(...full).toFixed(1)} to ${Math.max(...full).toFixed(1)} Gy.`;
+}
+$('lets').onclick=e=>{const b=e.target.closest('button');if(!b)return;L=+b.dataset.l;for(const x of $('lets').children)x.setAttribute('aria-pressed',x===b);slide()};
+let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(slide)};
+$('dose').oninput=later;const roSlide=new ResizeObserver(later);roSlide.observe(cv);
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',later);
+const moTheme=new MutationObserver(later);moTheme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- GSM2 kinetics (Gillespie) ---------- */
+const rate={r:2,a:.05,b:.03},T=2;let seed=11;       // per hour, illustrative
+function cell(mean,u){let x=0,p=Math.exp(-mean),q=u();while(q>p){q*=u();x++}
+  let t=0;const path=[[0,x]];while(x>0){const A=rate.r*x,B=rate.a*x,C=rate.b*x*(x-1),S=A+B+C;t-=Math.log(1-u())/S;const z=u()*S;
+    if(z<A){x--;path.push([t,x])}else return{path,dead:t}}
+  return{path,dead:0}}
+function gsm(){
+  const m=+$('x0').value,u=rng(seed),all=Array.from({length:2000},()=>cell(m,u)),sv=$('gsm'),W=sv.clientWidth,H=340,l=40,b=38,top=Math.max(8,...all.slice(0,40).map(c=>c.path[0][1]));
+  if(!W)return;const X=t=>l+Math.min(t,T)/T*(W-l-12),Y=n=>H-b-n/top*(H-b-26);
+  const line=c=>{let d=`M${X(0)} ${Y(c.path[0][1])}`,last=c.path[0][1];for(const[t,n]of c.path.slice(1)){if(t>T)break;d+=`H${X(t).toFixed(1)}V${Y(n).toFixed(1)}`;last=n}
+    if(c.dead){d+=`H${X(c.dead).toFixed(1)}`;return`<path d="${d}" fill="none" stroke="#ff9f94" stroke-width="1.6"/>`+(c.dead<=T?`<circle cx="${X(c.dead)}" cy="${Y(last)}" r="4" fill="#ff9f94"/>`:'')}
+    return`<path d="${d}" fill="none" stroke="#ffd83d" stroke-opacity=".55" stroke-width="1.2"/>`};
+  const some=all.slice(0,40).sort((p,q)=>!!p.dead-!!q.dead),st=top>16?5:top>8?4:2;let ax='';
+  for(let n=0;n<=top;n+=st)ax+=`<text x="${l-10}" y="${Y(n)+5}" text-anchor="end">${n}</text>`;
+  for(let t=0;t<=T;t++)ax+=`<text x="${X(t)}" y="${H-14}" text-anchor="${t===T?'end':'middle'}">${t===T?t+' hours':t}</text>`;
+  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=`<path d="M${l} ${Y(0)}H${W-12}" stroke="#4a8c96"/><text x="${l-26}" y="14">Lesions X</text>`+ax+some.map(line).join('');
+  $('xv').textContent=m;$('surv').textContent=Math.round(all.filter(c=>!c.dead).length/20)+'%';
+}
+$('x0').oninput=gsm;$('again').onclick=()=>{seed++;gsm()};const roG=new ResizeObserver(gsm);roG.observe($('gsm'));
+
+/* ---------- Publications: add a paper by adding a line ----------
+   t title, a authors, j journal, y year, u link, k topic: M measurement, S simulation, D damage models, A AI, C clinical, E editorial/letter */
+const pubs=[
+{"t": "A novel methodology to estimate pileup effects and induced error in microdosimetric spectra", "a": ["Pierobon E", "Missiaggia M", "Cordoni FG", "La Tessa C"], "j": "Nuclear Instruments and Methods in Physics Research Section A: Accelerators, Spectrometers, Detectors and Associated Equipment 1093", "y": 2027, "u": "https://doi.org/10.1016/j.nima.2026.172039", "k": "MS"},
+{"t": "A mechanistic-based normal tissue complication probability (NTCP) prediction through a microdosimetry-based multiscale radiation biophysical model (MS-GSM²)", "a": ["Battestini M", "Missiaggia M", "Bordieri G", "Morand J", "Scifoni E", "Cordoni FG"], "j": "Precision Radiation Oncology", "y": 2026, "u": "https://doi.org/10.1002/pro6.70064", "k": "MDC"},
+{"t": "A Machine Learning-Based Input to Generalized Stochastic Microdosimetric Model (ML-GSM²) for Predicting DNA Damage and RBE in Proton Therapy", "a": ["Bordieri G", "Bronk L", "Missiaggia M", "Li Y", "Taylor P", "Campelo S", "Grosshans D", "Cordoni FG", "Guan F"], "j": "Precision Radiation Oncology", "y": 2026, "u": "https://doi.org/10.1002/pro6.70109", "k": "MDA"},
+{"t": "A Combined Dose and Microdosimetric Framework Incorporating Volume Effects Correlates with Tissue Sparing in Minibeam Radiotherapy: Integrated Modeling and Experimental Analysis", "a": ["Bordieri G", "Knopf M", "Waid S", "Battestini M", "Tran L", "Rosenfeld A", "Scifoni E", "Lattanzi G", "Verroi E", "Magrin G", "Missiaggia M", "Cordoni FG"], "j": "Precision Radiation Oncology", "y": 2026, "u": "https://doi.org/10.1002/pro6.70107", "k": "M"},
+{"t": "Assessment of clinically relevant endpoints in particle therapy accounting for tissue heterogeneities and stochastic effects through the Generalized Stochastic Microdosimetric Model (GSM²)", "a": ["Battestini M", "Morand J", "Bordieri G", "Missiaggia M", "Scifoni E", "Cordoni FG"], "j": "Precision Radiation Oncology", "y": 2026, "u": "https://doi.org/10.1002/pro6.70119", "k": "MDC"},
+{"t": "Fast microdosimetry algorithms in particle therapy: Benchmark and applicability guidelines", "a": ["Cartechini G", "Missiaggia M", "Cordoni FG"], "j": "Precision Radiation Oncology", "y": 2026, "u": "https://doi.org/10.1002/pro6.70065", "k": "M"},
+{"t": "Editorial: 4th International Workshop on Microdosimetry for Particle Therapy: Bridging Physics and Biology, 8th June 2026", "a": ["Missiaggia M", "Cordoni FG", "Barna S", "Conte V", "La Tessa C", "Rosenfeld A", "Santa Cruz G", "Sato T", "Schettino G", "Guan F"], "j": "Precision radiation oncology 10", "y": 2026, "u": "https://doi.org/10.1002/pro6.70118", "k": "E"},
+{"t": "Editorial: 3rd international workshop on microdosimetry for particle therapy: Bridging physics and biology", "a": ["Barna S", "Conte V", "Cordoni FG", "Missiaggia M", "Guan F", "Rosenfeld A", "Santa Cruz G", "Sato T", "Schettino G", "La Tessa C"], "j": "Precision radiation oncology 10", "y": 2026, "u": "https://doi.org/10.1002/pro6.70054", "k": "E"},
+{"t": "Machine Learning-Based Beam Delivery Time Model for Mevion S250i With Hyperscan Technology", "a": ["Cartechini G", "Cordoni FG", "Unipan M", "Rinaldi I"], "j": "International journal of particle therapy 19", "y": 2026, "u": "https://doi.org/10.1016/j.ijpt.2026.101301", "k": "AC"},
+{"t": "Biophysical characterization of a helium beam: In-field and out-of-field microdosimetry and RBE", "a": ["Missiaggia M", "Cordoni FG", "Cartechini G", "Scifoni E", "La Tessa C"], "j": "Medical physics 53", "y": 2026, "u": "https://doi.org/10.1002/mp.70761", "k": "MSD"},
+{"t": "Proton-specific dose and radiation quality constraints to reduce acute oral mucositis in head and neck cancer patients", "a": ["Cartechini G", "Schnelzauer L", "Cordoni FG", "Liu S", "Missiaggia M", "Washington C", "Zhao W", "Butkus M", "Samuels S", "La Tessa C"], "j": "Radiotherapy and oncology 219", "y": 2026, "u": "https://doi.org/10.1016/j.radonc.2026.111522", "k": "CM"},
+{"t": "One scale to rule them all: interpretable multi-scale Deep Learning for predicting cell survival after proton and carbon ion irradiation", "a": ["Bordieri G", "Cartechini G", "Bianchi A", "Selva A", "Conte V", "Missiaggia M", "Cordoni FG"], "j": "Frontiers in artificial intelligence 9", "y": 2026, "u": "https://doi.org/10.3389/frai.2026.1807677", "k": "A"},
+{"t": "A multidisciplinary experimental and methodological investigation of electron and proton minibeams in the framework of the INFN MIRO project", "a": ["Romano F", "Zanacchi FC", "Ciarrocchi E", "Franciosini G", "Milluzzo G", "Scifoni E", "Vignati A", "Ahmad S", "Arezzini S", "Attili A", "Battestini M", "Bernardini J", "Bettanin M", "Bisio A", "Bisogni MG", "Bodrenko I", "Bordieri G", "Bravatà V", "Burattini A", "Camarda M", "Cammarata FP", "Capaccioli S", "Castelli L", "Cavalieri A", "Celentano M", "Chiadroni E", "Cordoni FG", "Corvaia E", "Costa M", "Curcio A", "Da Pozzo E", "De Felice M", "Debbio FD", "D'Errico F", "D'Oca MC", "D'Orsi B", "Deut U", "Durisi E", "Fantacci ME", "Farina S", "Felici G", "Ferro A", "Ficcadenti L", "Formuso A", "Forte GI", "Giordanengo S", "Giuliano A", "Giuliano L", "Lanzanò L", "Linsalata S", "Lossano S", "Maffei M", "Marafini M", "Marrale M", "Massa M", "Masturzo L", "Mazzoni E", "Migliorati M", "Milian FM", "Minafra L", "Moggi A", "Olivares DM", "Montefiori M", "Morrocchi M", "Mostacci A", "Mostardi F", "Okpuwe C", "Paiar F", "Palumbo L", "Patera V", "Pensavalle JH", "Pucci G", "Quattrini F", "Retico A", "Rosso V", "Russo G", "Sacchi R", "Sarti A", "Scalisi S", "Scapicchio C", "Schiavi A", "Stochino P", "Strettoi E", "Tommasino F", "Tozzini V", "Traini G", "Trovato G", "Usai A", "Urso F", "Martino FD"], "j": "Medical physics 53", "y": 2026, "u": "https://doi.org/10.1002/mp.70537", "k": "M"},
+{"t": "A Combined Dose and Microdosimetric Modeling Framework Incorporating Volume Effects Correlates with Tissue Sparing in Proton Minibeam Radiation Therapy", "a": ["Bordieri G", "Missiaggia M", "Battestini M", "Lattanzi G", "Romano F", "Scifoni E", "Cordoni FG"], "j": "International journal of radiation oncology, biology, physics 126", "y": 2026, "u": "https://doi.org/10.1016/j.ijrobp.2026.09.007", "k": "SDC"},
+{"t": "A stochastic agent-based extension of the GSM² model for particle therapy: cell-cycle dynamics, dose-rate dependence, and fractionation effects", "a": ["Cordoni FG", "Battestini M", "Missiaggia M"], "j": "arXiv preprint 2604.27630", "y": 2026, "u": "https://arxiv.org/abs/2604.27630", "k": "D"},
+{"t": "A library of proton lineal energy spectra spanning the full range of clinically relevant energies", "a": ["DeCunha JM", "Missiaggia M", "Newpower M", "Traneus E", "La Tessa C", "Mohan R"], "j": "Medical physics 52", "y": 2025, "u": "https://doi.org/10.1002/mp.17561", "k": "S"},
+{"t": "In Regard to Poulsen et al", "a": ["Scifoni E", "Vozenin MC", "Cordoni FG", "Christina M", "Seco J"], "j": "International journal of radiation oncology, biology, physics 121", "y": 2025, "u": "https://doi.org/10.1016/j.ijrobp.2024.12.033", "k": "E"},
+{"t": "Microdosimetry investigation of target fragments in proton therapy, assessing the impact of the detector type", "a": ["Parisi G", "Missiaggia M", "Pierobon E", "Cordoni FG", "Verroi E", "Verona C", "Schettino G", "La Tessa C"], "j": "Physics in medicine and biology 70", "y": 2025, "u": "https://doi.org/10.1088/1361-6560/ae1ee8", "k": "MS"},
+{"t": "A multiscale radiation biophysical stochastic model describing the cell survival response at ultra-high dose rate under different oxygenations and radiation qualities", "a": ["Battestini M", "Missiaggia M", "Bolzoni S", "Cordoni FG", "Scifoni E"], "j": "Radiotherapy and oncology 207", "y": 2025, "u": "https://doi.org/10.1016/j.radonc.2025.110895", "k": "D"},
+{"t": "Integrating nano- and micrometer-scale energy deposition models for mechanistic prediction of radiation-induced DNA damage and cell survival", "a": ["Bordieri G", "Missiaggia M", "Lattanzi G", "Villagrasa C", "Perrot Y", "Cordoni FG"], "j": "Computers in biology and medicine 199", "y": 2025, "u": "https://doi.org/10.1016/j.compbiomed.2025.111330", "k": "DS"},
+{"t": "A spatial measure-valued model for radiation-induced DNA damage kinetics and repair under protracted irradiation condition", "a": ["Cordoni FG"], "j": "Journal of mathematical biology 88", "y": 2024, "u": "https://doi.org/10.1007/s00285-024-02046-3", "k": "D"},
+{"t": "Validation of the generalized stochastic microdosimetric model (GSM²) over a broad range of LET and particle beam type: a unique model for accurate description of (therapy relevant) radiation qualities", "a": ["Bordieri G", "Missiaggia M", "Cartechini G", "Battestini M", "Bronk L", "Guan F", "Grosshans D", "Rai P", "Scifoni E", "La Tessa C", "Lattanzi G", "Cordoni FG"], "j": "Physics in medicine and biology 70", "y": 2024, "u": "https://doi.org/10.1088/1361-6560/ad9dab", "k": "DS"},
+{"t": "Cell Survival Computation via the Generalized Stochastic Microdosimetric Model (GSM²); Part II: Numerical Results", "a": ["Missiaggia M", "Cordoni FG", "Scifoni E", "La Tessa C"], "j": "Radiation research 201", "y": 2024, "u": "https://doi.org/10.1667/RADE-22-00025.1.S1", "k": "DS"},
+{"t": "Integrating microdosimetric in vitro RBE models for particle therapy into TOPAS MC using the MicrOdosimetry-based modeliNg for RBE ASsessment (MONAS) tool", "a": ["Cartechini G", "Missiaggia M", "Scifoni E", "La Tessa C", "Cordoni FG"], "j": "Physics in medicine and biology 69", "y": 2024, "u": "https://doi.org/10.1088/1361-6560/ad1d66", "k": "SD"},
+{"t": "On the radiation quality characterization in radiation therapy: from linear energy transfer to experimental microdosimetry", "a": ["Missiaggia M"], "j": "The European Physical Journal Plus", "y": 2024, "u": "https://doi.org/10.1140/epjp/s13360-024-05318-5", "k": "M"},
+{"t": "Microdosimetric analysis of the radiation quality of two different proton beams in the distal edge of the depth-dose profile", "a": ["Bianchi A", "Selva A", "Rossignoli M", "Pasquato F", "Missiaggia M", "La Tessa C", "Scifoni E", "Tommasino F", "Conte V"], "j": "Radiation protection dosimetry 199", "y": 2023, "u": "https://doi.org/10.1093/rpd/ncac236", "k": "M"},
+{"t": "Microdosimetry of a 62-MeV clinical proton beam with five detectors", "a": ["Bianchi A", "Agosteo S", "Bortot D", "Cirrone GAP", "Colautti P", "La Tessa C", "Mazzucconi D", "Missiaggia M", "Petringa G", "Rosenfeld A", "Selva A", "Tran L", "Verona C", "Verona Rinati G", "Conte V"], "j": "Radiation protection dosimetry 199", "y": 2023, "u": "https://doi.org/10.1093/rpd/ncac231", "k": "M"},
+{"t": "Investigation of In-Field and Out-of-Field Radiation Quality With Microdosimetry and Its Impact on Relative Biological Effectiveness in Proton Therapy", "a": ["Missiaggia M", "Cartechini G", "Tommasino F", "Scifoni E", "La Tessa C"], "j": "International journal of radiation oncology, biology, physics 115", "y": 2023, "u": "https://doi.org/10.1016/j.ijrobp.2022.11.037", "k": "MS"},
+{"t": "Multiple levels of stochasticity accounted for in different radiation biophysical models: from physics to biology", "a": ["Cordoni FG", "Missiaggia M", "La Tessa C", "Scifoni E"], "j": "International journal of radiation biology 99", "y": 2023, "u": "https://doi.org/10.1080/09553002.2023.2146230", "k": "D"},
+{"t": "An artificial intelligence-based model for cell killing prediction: development, validation and explainability analysis of the ANAKIN model", "a": ["Cordoni FG", "Missiaggia M", "Scifoni E", "La Tessa C"], "j": "Physics in medicine and biology 68", "y": 2023, "u": "https://doi.org/10.1088/1361-6560/acc71e", "k": "A"},
+{"t": "On the Emergence of the Deviation from a Poisson Law in Stochastic Mathematical Models for Radiation-Induced DNA Damage: A System Size Expansion", "a": ["Cordoni FG"], "j": "Entropy 25", "y": 2023, "u": "https://doi.org/10.3390/e25091322", "k": "D"},
+{"t": "Cell Survival Computation via the Generalized Stochastic Microdosimetric Model (GSM²); Part I: The Theoretical Framework", "a": ["Cordoni FG", "Missiaggia M", "Scifoni E", "La Tessa C"], "j": "Radiation research 197", "y": 2022, "u": "https://doi.org/10.1667/RADE-21-00098.1", "k": "D"},
+{"t": "An exploratory study of machine learning techniques applied to therapeutic energies particle tracking in microdosimetry using the novel hybrid detector for microdosimetry (HDM)", "a": ["Missiaggia M", "Pierobon E", "La Tessa C", "Cordoni FG"], "j": "Physics in medicine and biology 67", "y": 2022, "u": "https://doi.org/10.1088/1361-6560/ac8af3", "k": "AM"},
+{"t": "Generalized stochastic microdosimetric model: The main formulation", "a": ["Cordoni FG", "Missiaggia M", "Attili A", "Welford SM", "Scifoni E", "La Tessa C"], "j": "Physical Review E 103", "y": 2021, "u": "https://doi.org/10.1103/PhysRevE.103.012412", "k": "D"},
+{"t": "Study of relationship between dose, LET and the risk of brain necrosis after proton therapy for skull base tumors", "a": ["Garbacz M", "Cordoni FG", "Durante M", "Gajewski J", "Kisielewicz K", "Krah N", "Kopeć R", "Olko P", "Patera V", "Rinaldi I", "Rydygier M", "Schiavi A", "Scifoni E", "Skóra T", "Tommasino F", "Rucinski A"], "j": "Radiotherapy and oncology 163", "y": 2021, "u": "https://doi.org/10.1016/j.radonc.2021.08.015", "k": "C"},
+{"t": "A novel hybrid microdosimeter for radiation field characterization based on the tissue equivalent proportional counter detector and low gain avalanche detectors tracker: a feasibility study", "a": ["Missiaggia M", "Pierobon E", "Castelluzzo M", "Perinelli A", "Cordoni FG", "Centis Vignali M", "Borghi G", "Bellinzona EV", "Scifoni E", "Tommasino F", "Monaco V", "Ricci L", "Boscardin M", "La Tessa C"], "j": "Frontiers in Physics 8", "y": 2021, "u": "https://doi.org/10.3389/fphy.2020.578444", "k": "M"},
+{"t": "Microdosimetric measurements as a tool to assess potential in-field and out-of-field toxicity regions in proton therapy", "a": ["Missiaggia M", "Cartechini G", "Scifoni E", "Rovituso M", "Tommasino F", "Verroi E", "Durante M", "La Tessa C"], "j": "Physics in medicine and biology 65", "y": 2020, "u": "https://doi.org/10.1088/1361-6560/ab9e56", "k": "M"}
+];
+const topics={'':'All',M:'Microdosimetry',S:'Transport and simulation',D:'Damage and survival models',A:'Machine learning',C:'Clinical',E:'Editorials and letters'};
+let tag='',open=false;const FIRST=8;$('tags').innerHTML=Object.entries(topics).map(([k,v])=>`<button class="b" data-k="${k}" aria-pressed="${k===''}">${v}</button>`).join('');
+const short=a=>{const keep=n=>/^(Missiaggia|Cordoni) /.test(n),f=n=>keep(n)?`<b>${esc(n)}</b>`:esc(n);if(a.length<=12)return a.map(f).join(', ');const rest=a.slice(3).filter(keep);return a.slice(0,3).map(f).join(', ')+(rest.length?', … '+rest.map(f).join(', '):'')+', et al.'};
+function list(){const q=$('q').value.trim().toLowerCase(),hit=pubs.filter(p=>(!tag||p.k.includes(tag))&&(!q||(p.t+' '+p.a.join(' ')+' '+p.j+' '+p.y).toLowerCase().includes(q)));
+  const total=hit.length,cut=!open&&!tag&&!q&&total>FIRST;if(cut)hit.length=FIRST;$('more').hidden=!cut;$('more').textContent=`Show all ${total} publications`;
+  $('count').textContent=hit.length?`Showing ${hit.length} of ${pubs.length}`:'No papers match. Try another word or topic.';
+  $('pubs').innerHTML=[...new Set(hit.map(p=>p.y))].sort((a,b)=>b-a).map(y=>`<div class="y"><h3>${y}</h3><ul>${hit.filter(p=>p.y===y).map(p=>`<li><a href="${esc(p.u)}">${esc(p.t)}</a><p>${short(p.a)}</p><p>${esc(p.j)}</p></li>`).join('')}</ul></div>`).join('')}
+$('tags').onclick=e=>{const b=e.target.closest('button');if(!b)return;tag=b.dataset.k;for(const x of $('tags').children)x.setAttribute('aria-pressed',x===b);list()};
+$('q').oninput=list;$('more').onclick=()=>{open=true;list();$('pubs').querySelectorAll('li a')[FIRST].focus()};list();
+
+/* ---------- Past students and collaborators ----------
+   Past students: add lines like ['Name','Degree, year','Where they are now']; the heading then changes by itself. */
+const alumni=[];
+/* Collaborators: name as in the paper list, full name, place. Paper counts come from the list above. */
+const co=[
+["La Tessa C", "Chiara La Tessa", "Miami"],
+["Scifoni E", "Emanuele Scifoni", "TIFPA, Trento"],
+["Cartechini G", "Giorgio Cartechini", "Maastro, Maastricht"],
+["Tommasino F", "Francesco Tommasino", "Trento"],
+["Bordieri G", "Giulio Bordieri", "Trento"],
+["Battestini M", "Marco Battestini", "Trento"],
+["Conte V", "Valeria Conte", "INFN Legnaro"],
+["Lattanzi G", "Gianluca Lattanzi", "Trento"],
+["Schettino G", "Giuseppe Schettino", "NPL, Teddington"],
+["Guan F", "Fada Guan", "MD Anderson, Houston"],
+["Bianchi A", "Anna Bianchi", "INFN Legnaro"],
+["Selva A", "Anna Selva", "INFN Legnaro"],
+["Pierobon E", "Enrico Pierobon", "TIFPA, Trento"],
+["Rosenfeld A", "Anatoly Rosenfeld", "Wollongong"],
+["Sato T", "Tatsuhiko Sato", "JAEA, Tokai"],
+["Barna S", "Sandra Barna", "Vienna"],
+["Santa Cruz G", "Gustavo Santa Cruz", "CNEA, Buenos Aires"],
+["Rinaldi I", "Ilaria Rinaldi", "Maastro, Maastricht"],
+["Romano F", "Francesco Romano", "INFN Catania"],
+["Attili A", "Andrea Attili", "INFN Roma Tre"],
+["Durante M", "Marco Durante", "GSI, Darmstadt"],
+["Verroi E", "Enrico Verroi", "TIFPA, Trento"],
+["Verona C", "Claudio Verona", "Rome Tor Vergata"],
+["Villagrasa C", "Carmen Villagrasa", "ASNR, France"]
+];
+const every=new Set(pubs.flatMap(p=>p.a).filter(a=>!/^(Missiaggia|Cordoni) /.test(a)));
+const hits=(k,sd)=>{const u=rng(sd*97+5),o=[];let g=0;while(o.length<k&&g++<9000){const a=u()*6.283,d=Math.sqrt(u())*40,x=50+d*Math.cos(a),y=50+d*Math.sin(a);if(o.every(q=>Math.hypot(q[0]-x,q[1]-y)>(g<6000?11.5:9)))o.push([x,y])}return o.map(q=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="4.2" fill="#ffd83d"/>`).join('')};
+$('co').innerHTML=co.map(c=>[...c,pubs.filter(p=>p.a.includes(c[0])).length]).sort((a,b)=>b[3]-a[3]).map(([k,name,at,m],i)=>`<button data-a="${esc(k)}" aria-label="${esc(name)}${at?', '+esc(at):''}: ${m} shared ${m===1?'publication':'publications'}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/>${hits(m,i+1)}</svg><span><b>${esc(name)}</b>${esc(at)}</span></button>`).join('');
+$('co').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('tags').firstChild.click();$('q').value=b.dataset.a;list();$('publications').scrollIntoView()};
+$('rest').textContent=`And more than ${Math.floor((every.size-co.length)/50)*50} other co-authors across our publications.`;
+if(alumni.length){$('coh').textContent='Past students and collaborators';$('al').hidden=false;$('al').innerHTML=alumni.map(a=>`<li><b>${esc(a[0])}</b>${a.slice(1).map(esc).join('. ')}</li>`).join('')}
+}
+</script></body></html>
