@@ -6,6 +6,7 @@
   "start_year": 2020,
   "keywords": ["radiation", "radiother", "radiobiolog", "proton", "ion beam", "carbon ion", "helium", "hadron", "particle therapy", "microdosim", "nanodosim", "dosimet", "lineal energy", "linear energy transfer", "relative biological effectiveness", "rbe", "gsm2", "dna damage", "minibeam", "cosmic ray", "irradiat"],
   "same_person": {"Rozenfeld": "Rosenfeld"},
+  "editorials_only_from": ["Precision Radiation Oncology"],
   "always_include": [],
   "never_include": [],
   "new_collaborator_after": 3,

@@ -13,6 +13,7 @@ Edit a file on GitHub with the pencil button and commit. The site republishes in
 |---|---|
 | A paper that was missed | `config.json`: add its DOI to `always_include`, then run the workflow |
 | A paper that should not be listed | Delete its line in `index.html`, and add its DOI to `never_include` in `config.json` |
+| Journals where only editorials are listed | `config.json`: `editorials_only_from` |
 | Which topics count as radiation work | `config.json`: `keywords` |
 | When a co-author gets a nucleus | `config.json`: `new_collaborator_after` |
 | A collaborator's name or institution | `index.html`: the `const co=` list |

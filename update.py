@@ -122,6 +122,7 @@ for d in found:
     e = entry(w); text = plain(e["t"] + " " + e["j"] + " " + (w.get("abstract") or ""))
     if not e["t"] or not PIS & set(e["a"]): continue
     if d not in always:
+        if plain(e["j"]).startswith(tuple(plain(j) for j in cfg.get("editorials_only_from", [])) or ("\0",)) and not plain(e["t"]).startswith("editorial"): continue
         if e["y"] < cfg["start_year"] or re.match(r"(erratum|corrigendum|correction)", plain(e["t"])): continue
         if not words.search(text): skipped.append(f"{e['t']} ({d})"); continue
     if plain(e["t"]) in titles: continue            # preprint of a paper already listed, or the reverse
