@@ -17,7 +17,8 @@ Edit a file on GitHub with the pencil button and commit. The site republishes in
 | When a co-author gets a nucleus | `config.json`: `new_collaborator_after` |
 | A collaborator's name or institution | `index.html`: the `const co=` list |
 | Past students | `index.html`: the `const alumni=` list |
-| Group members, "Latest", projects | `index.html`: search for the text you see on the page |
+| People: text, photos, links, new members | `people.js`; pictures go in the `photos` folder |
+| "Latest", projects | `index.html`: search for the text you see on the page |
 | Colours | `index.html`: the first lines of the style section |
 
 ## Where papers come from

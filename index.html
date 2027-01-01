@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>STRAND Lab</title>
-<meta name="claude:search" content="Website of STRAND Lab, a joint radiation biophysics lab at Louisiana State University, led by Marta Missiaggia and Francesco G. Cordoni. Covers microdosimetry, radiation transport and stochastic radiobiological modeling, with two interactive figures, a searchable publication list, people, funding and contact details. Dark teal and white with yellow particle tracks and salmon pink accents and light type.">
+<meta name="claude:search" content="Website of STRAND Lab, a joint radiation biophysics lab at Louisiana State University, led by Marta Missiaggia and Francesco G. Cordoni. Covers microdosimetry, radiation transport and stochastic radiobiological modeling, with separate tabs for research, an interactive damage model, a searchable publication list, people with their own pages, collaborators, funding and contact details. Dark teal and white with yellow and salmon pink accents and light type.">
 <meta name="description" content="A joint LSU lab on experimental and computational radiation transport, microdosimetry, and mathematical modeling of radiation damage.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%23022e36%22/%3E%3Cg%20transform=%22translate(6.4%206.4)%20scale(.8)%22%3E%3Cpath%20d=%22M43.31%2015.23A12.2%2012.2%200%201%200%2024.16%2029.15%22%20fill=%22none%22%20stroke=%22%23ffffff%22%20stroke-width=%226.4%22/%3E%3Ccircle%20cx=%2243.31%22%20cy=%2215.23%22%20r=%223.2%22%20fill=%22%23ffffff%22/%3E%3Cpath%20d=%22M20.69%2048.77A12.2%2012.2%200%201%200%2039.84%2034.85%22%20fill=%22none%22%20stroke=%22%23ffffff%22%20stroke-width=%226.4%22/%3E%3Ccircle%20cx=%2220.69%22%20cy=%2248.77%22%20r=%223.2%22%20fill=%22%23ffffff%22/%3E%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%225%22%20fill=%22%23ffd83d%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 /* Colours: dark teal fields, yellow tracks, white pages. Change them here. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#03171b);--ink:light-dark(#06242a,#e8f2f3);--soft:light-dark(#48636a,#9ebbc0);--deep:light-dark(#022e36,#052a31);--cell:#0c5964;--dust:#ff9f94;--nuc:light-dark(#022e36,#0c5964);--link:light-dark(#07606c,#86d2dc);--line:light-dark(#cbdbde,#1f444b);--gold:#ffd83d;--pink:#ff9f94;--tint:light-dark(#ffc9c1,#5a2f33)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}footer{margin-top:auto}
 h1,h2,h3{font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:300;line-height:1.08;letter-spacing:-.022em;margin:0;text-wrap:balance}
 h2{font-size:clamp(34px,4.6vw,54px)}h3{font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em}p{margin:0;max-width:66ch}a{color:var(--link);text-underline-offset:3px}
 .w{max-width:1240px;margin:auto;padding-inline:clamp(16px,3vw,32px)}section{padding-block:clamp(72px,10vw,136px)}
@@ -24,25 +25,19 @@ output,.n{font-variant-numeric:tabular-nums}.note{font-size:15px;color:var(--sof
 
 <style>
 header{background:var(--deep);color:#fff}header .note{color:#b0d1d6}header .ctl b{font-weight:500}nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-block:20px}
-nav b svg{width:38px;height:38px;margin-left:-10px}nav b{display:flex;align-items:center;gap:8px;letter-spacing:.02em;font:500 20px "Hanken Grotesk",sans-serif;margin-right:auto}nav a{color:#fff;font-size:16px;text-decoration:none;padding-block:10px}nav a{border-bottom:2px solid transparent;transition:color .2s,border-color .2s}nav a:hover,nav a:focus-visible{color:var(--pink);border-color:var(--pink)}
-.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 72px;align-items:end;padding-block:clamp(28px,5vw,64px) 40px}.top p{color:#d0e5e8}
-h1{color:var(--pink);font-size:clamp(38px,5.4vw,64px);line-height:1.04}#slide{display:block;width:100%;height:clamp(260px,42vh,440px)}
-.ctl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px 40px;padding-block:20px 28px;align-items:start}
-.ctl .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ctl b{font-weight:600}
-@media(max-width:800px){.top,.ctl{grid-template-columns:minmax(0,1fr)}nav b{width:100%}nav{gap:0 14px}nav a{font-size:15px}}
+nav .home svg{width:38px;height:38px;margin-left:-10px}nav a{color:#fff;font-size:16px;text-decoration:none;padding-block:10px}nav a{border-bottom:2px solid transparent;transition:color .2s,border-color .2s}nav a:hover,nav a:focus-visible{color:var(--pink);border-color:var(--pink)}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 64px;align-items:center;padding-block:clamp(40px,7vw,96px) clamp(56px,8vw,112px)}.top p{color:#d0e5e8;margin-top:28px;font-size:19px}.top svg{width:min(100%,420px);justify-self:end}
+h1{color:var(--pink);font-size:clamp(38px,5.4vw,64px);line-height:1.04}
+@media(max-width:800px){.top{grid-template-columns:minmax(0,1fr)}.top svg{display:none}nav .home{width:100%}nav{gap:0 16px}nav a{font-size:15px}}
+nav a.home{display:flex;align-items:center;gap:8px;letter-spacing:.02em;font-size:20px;font-weight:500;margin-right:auto;border:0;padding-block:2px}nav a[aria-current]{color:var(--pink);border-color:var(--pink)}nav a.home[aria-current]{color:#fff}
+/* One page at a time: the script marks the open one with .on */
+.js [data-v]{display:none}.js [data-v].on{display:block}#contact.on,#model.on{flex:1}section.on{padding-top:clamp(48px,7vw,88px)}
 </style>
 <header>
-<nav class="w" aria-label="Main"><b><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M43.31 15.23A12.2 12.2 0 1 0 24.16 29.15" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="43.31" cy="15.23" r="3.2" fill="currentColor"/><path d="M20.69 48.77A12.2 12.2 0 1 0 39.84 34.85" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="20.69" cy="48.77" r="3.2" fill="currentColor"/><circle cx="32" cy="32" r="5" fill="var(--gold)"/></svg>STRAND Lab</b><a href="#research">Research</a><a href="#model">Model</a><a href="#publications">Publications</a><a href="#people">People</a><a href="#contact">Contact</a></nav>
-<div class="w top"><h1>We study why the same radiation dose can do different damage</h1>
-<p>STRAND, the Stochastic Radiation Biophysics and Modeling lab, is a joint lab at Louisiana State University. We measure and simulate how radiation deposits energy at the scale of a cell, and build the mathematics that turns those deposits into DNA damage, cell survival and clinical outcome.</p></div>
-<canvas id="slide" role="img" aria-label="Simulated view along the beam: cell nuclei with particle tracks passing through them as dots"></canvas>
-<div class="w ctl">
-<div><b>Radiation, by linear energy transfer</b><div class="row" id="lets">
-<button class="b" data-l="1" aria-pressed="false">1 keV/µm</button><button class="b" data-l="10" aria-pressed="false">10 keV/µm</button><button class="b" data-l="100" aria-pressed="true">100 keV/µm</button></div><p class="note" id="lname" style="margin-top:8px"></p></div>
-<div><label for="dose"><b>Average dose: <output id="dv"></output></b></label><input type="range" id="dose" min="0.5" max="3" step="0.1" value="1"></div>
-<p id="read" aria-live="polite"></p>
-</div></header>
-<div class="w"><p class="note" style="padding-top:14px;max-width:100ch">Looking along the beam at nuclei 10 µm across; each dot is one particle track. Tracks land at random at the fluence that gives the chosen average dose in water. Simplified: one LET, flat nuclei, no delta rays.</p></div>
+<nav class="w" aria-label="Main"><a class="home" href="#home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M43.31 15.23A12.2 12.2 0 1 0 24.16 29.15" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="43.31" cy="15.23" r="3.2" fill="currentColor"/><path d="M20.69 48.77A12.2 12.2 0 1 0 39.84 34.85" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="20.69" cy="48.77" r="3.2" fill="currentColor"/><circle cx="32" cy="32" r="5" fill="var(--gold)"/></svg>STRAND Lab</a><a href="#research">Research</a><a href="#model">Model</a><a href="#publications">Publications</a><a href="#people">People</a><a href="#collaborators">Collaborators</a><a href="#contact">Contact</a></nav>
+<div data-v="home"><div class="w top"><div><h1>We study why the same radiation dose can do different damage</h1>
+<p>STRAND, the Stochastic Radiation Biophysics and Modeling lab, is a joint lab at Louisiana State University. We measure and simulate how radiation deposits energy at the scale of a cell, and build the mathematics that turns those deposits into DNA damage, cell survival and clinical outcome.</p></div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M43.31 15.23A12.2 12.2 0 1 0 24.16 29.15" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="43.31" cy="15.23" r="3.2" fill="currentColor"/><path d="M20.69 48.77A12.2 12.2 0 1 0 39.84 34.85" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="20.69" cy="48.77" r="3.2" fill="currentColor"/><circle cx="32" cy="32" r="5" fill="var(--gold)"/></svg></div></div>
+</header>
 
 <style>
 .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;margin-top:40px}
@@ -52,7 +47,7 @@ h1{color:var(--pink);font-size:clamp(38px,5.4vw,64px);line-height:1.04}#slide{di
 .r ul{margin:4px 0 0;padding-left:20px}.r li{margin-block:5px}
 @media(max-width:760px){.r{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="research"><div class="w"><h2>From particle track to patient</h2>
+<section id="research" data-v="research"><div class="w"><h2>From particle track to patient</h2>
 <div class="r">
 <article><h3>Measure</h3><p>We use tissue-equivalent proportional counters and hybrid detectors to record energy deposition event by event, inside and outside the treatment field.</p>
 <ul><li><a href="https://doi.org/10.1002/mp.70761">Helium beam</a> at 160 MeV/u, in-field and out-of-field</li><li><a href="https://doi.org/10.1016/j.ijrobp.2022.11.037">Clinical protons</a>, where radiation quality peaks at the beam-edge penumbra</li><li><a href="https://doi.org/10.3389/fphy.2020.578444">HDM</a>, a hybrid microdosimeter that also tracks each particle</li></ul></article>
@@ -69,7 +64,7 @@ h1{color:var(--pink);font-size:clamp(38px,5.4vw,64px);line-height:1.04}#slide{di
 @media(max-width:860px){.l{grid-template-columns:minmax(0,1fr)}}
 </style>
 <!-- LATEST: replace the oldest item when there is news. -->
-<section id="latest"><div class="w"><h2>Latest</h2><div class="l">
+<section id="latest" data-v="home"><div class="w"><h2>Latest</h2><div class="l">
 <article><p class="note">December 2026, Int. J. Radiat. Oncol. Biol. Phys.</p><h3><a href="https://doi.org/10.1016/j.ijrobp.2026.09.007">What drives tissue sparing in proton minibeams</a></h3><p>Extending GSM² to whole tissues links sparing to the peak-to-valley dose ratio and to how serially an organ is organized.</p></article>
 <article><p class="note">November 2026, Medical Physics</p><h3><a href="https://doi.org/10.1002/mp.70761">Microdosimetry of a clinical-energy helium beam</a></h3><p>Measured spectra in and out of the field, compared with OpenTOPAS and fed into two radiobiological models.</p></article>
 <article><p class="note">June 2026, Radiotherapy and Oncology</p><h3><a href="https://doi.org/10.1016/j.radonc.2026.111522">Proton-specific limits for oral mucositis</a></h3><p>Dose-volume constraints that include radiation quality, from 173 head and neck patients treated with protons or photons.</p></article>
@@ -82,7 +77,7 @@ h1{color:var(--pink);font-size:clamp(38px,5.4vw,64px);line-height:1.04}#slide{di
 #surv{font:300 64px/1 "Hanken Grotesk",sans-serif;color:var(--gold);letter-spacing:-.03em;margin-right:6px}#model .b{border-color:#4a8c96}
 @media(max-width:860px){#model .g{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="model"><div class="w g"><div><h2>GSM² in one figure</h2>
+<section id="model" data-v="model"><div class="w g"><div><h2>GSM² in one figure</h2>
 <p style="margin-top:16px">Each line is the number of repairable lesions X in one cell. Three random events compete, and a single lethal lesion Y kills the cell.</p>
 <dl><dt>X → ∅</dt><dd>repaired</dd><dt>X → Y</dt><dd>becomes lethal</dd><dt>X + X → Y</dt><dd>two lesions combine into a lethal one</dd></dl>
 <label for="x0">Average initial lesions per cell: <output id="xv"></output></label><input type="range" id="x0" min="2" max="24" value="10">
@@ -96,87 +91,54 @@ h1{color:var(--pink);font-size:clamp(38px,5.4vw,64px);line-height:1.04}#slide{di
 .y ul{list-style:none;margin:0;padding:0}.y li{padding-bottom:26px}.y li a{font-weight:500;font-size:18px;line-height:1.35;color:var(--ink);text-decoration:none;display:inline-block;margin-bottom:4px}.y li a:hover{color:var(--link);text-decoration:underline}.y li p{font-size:15.5px;color:var(--soft);max-width:none}.y li b{color:var(--ink);font-weight:600}
 @media(max-width:640px){.y{grid-template-columns:minmax(0,1fr);gap:10px}}
 </style>
-<section id="publications"><div class="w"><h2>Publications</h2>
+<section id="publications" data-v="publications"><div class="w"><h2>Publications</h2>
 <div class="f" id="tags"></div><div class="f" style="margin-top:0"><input id="q" type="search" placeholder="Search title, author or journal" aria-label="Search publications"></div>
 <p class="note" id="count" aria-live="polite"></p><div id="pubs"></div><button class="b" id="more" style="margin-top:8px"></button></div></section>
 
 <style>
-#people{padding-top:0}.p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;margin-top:36px}.p article{display:grid;gap:12px;align-content:start}.p h3{font-size:clamp(30px,3.4vw,40px);font-weight:300;letter-spacing:-.02em}.p p b{font-weight:500}
-.team{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}.team li{border-top:2px solid var(--pink);padding-top:10px}.team b{display:block;font:400 21px/1.25 "Hanken Grotesk",sans-serif}
-.co{margin-top:clamp(56px,8vw,88px)}.co p{margin-top:12px}#al{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 32px}#al[hidden]{display:none}#al b{display:block}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px;margin-top:44px}
+.card{color:var(--ink);text-decoration:none;display:grid;gap:4px;align-content:start}.card b{font-weight:400;font-size:24px;line-height:1.2;letter-spacing:-.01em;margin-top:12px}.card:hover b{text-decoration:underline;text-decoration-thickness:1px}.card>span{color:var(--soft);font-size:16px;line-height:1.4}
+.ph{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;display:grid;place-items:center;font-size:clamp(44px,7vw,84px);font-weight:300;letter-spacing:-.03em}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph.c0{background:#0c5964;color:#fff}.ph.c1{background:#ffc9c1;color:#022e36}.ph.c2{background:#ffe680;color:#022e36}
+.pi{position:absolute;left:12px;bottom:12px;background:#fff;color:#022e36;font-size:14px;font-weight:500;letter-spacing:0;line-height:1;white-space:nowrap;padding:8px 12px;border-radius:99px}
+.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:36px 72px;margin-top:28px;align-items:start}.one h2+p{font-size:20px;margin-top:10px;color:var(--soft)}
+.one dl{margin:32px 0 0}.one dl div{border-top:1px solid var(--line);padding-block:18px 22px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 24px}.one dt{font-weight:500}.one dd{margin:0;max-width:62ch}.one dd.no{color:var(--soft)}.one dd ul{margin:0;padding:0;list-style:none}.one dd li{padding-bottom:12px}.one dd a+a{margin-left:20px}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}.card b{font-size:20px}.pi{left:8px;bottom:8px;font-size:13px;padding:7px 10px}.one{grid-template-columns:minmax(0,1fr)}.one .ph{max-width:280px}.one dl div{grid-template-columns:minmax(0,1fr)}}
+.co p{margin-top:12px}#al{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 32px}#al[hidden]{display:none}#al b{display:block}
 #co{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(136px,30%),1fr));gap:22px 12px;margin-top:32px;padding-bottom:26px}
 #co button{border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;align-content:start;gap:7px;text-align:center;line-height:1.25;border-radius:8px}#co button:nth-child(even){transform:translateY(24px)}
 #co svg{width:min(100%,104px);aspect-ratio:1;display:block;transition:scale .2s}#co circle:first-child{fill:var(--cell)}#co button:hover svg{scale:1.08}#co button:hover b{text-decoration:underline}#co span{font-size:14px}#co b{display:block;font-size:16px;font-weight:500}#co span{color:var(--soft)}#co span b{color:var(--ink)}
-#people .note{color:var(--ink)}
-@media(max-width:760px){#co{row-gap:44px}.p{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#co{row-gap:44px}}
 </style>
-<section id="people"><div class="w"><h2>People</h2>
-<div class="p">
-<article><h3>Marta Missiaggia</h3><p><b>Assistant Professor, Physics &amp; Astronomy, LSU</b></p>
-<p>Radiation physicist working on microdosimetry, detectors and biophysical modeling for proton and ion therapy. PhD in Physics, University of Trento, 2022; then postdoctoral work at Centro Ricerche Enrico Fermi, Rome, and the University of Miami.</p>
-<p><b>Interests:</b> experimental microdosimetry, radiation quality, Monte Carlo transport, biophysical modeling, AI for outcome prediction</p>
-<p><a href="https://www.lsu.edu/physics/people/faculty/missiaggia.php">LSU profile</a></p>
-<ul class="team"><li><b>Dat Tran</b>Postdoctoral researcher</li><li><b>Sean Sullivan</b>Master's student</li></ul></article>
-<article><h3>Francesco G. Cordoni</h3><p><b>Assistant Professor of Computational Modeling, Civil &amp; Environmental Engineering, LSU</b></p>
-<p>Mathematician working on stochastic processes, multiscale modeling and scientific machine learning, with radiation-induced damage as a central application. PhD in Mathematics, University of Trento, 2016.</p>
-<p><b>Interests:</b> stochastic differential equations, interacting particle systems, neural operators and surrogates, uncertainty quantification, digital twins</p>
-<p><a href="https://www.lsu.edu/eng/cee/people/cordoni.php">LSU profile</a></p>
-<ul class="team"><li><b>Nicola Baggio</b>Graduate student</li><li><b>Konstantinos Kostakis</b>Graduate student</li></ul></article>
-<!-- ADD GROUP MEMBERS: copy one <li>…</li> in the team list under the right PI. -->
-</div>
-<div class="co"><h2 id="coh">Collaborators</h2><p>Each nucleus is a colleague, and each yellow track is a paper, editorial or letter that one or both of us wrote with them. Select a nucleus to see the list.</p>
-<ul id="al" hidden></ul><div id="co"></div><p id="rest"></p></div>
-</div></section>
+<section id="people" data-v="people"><div class="w"><h2>People</h2><div class="cards" id="cards"></div></div></section>
+<section data-v="person"><div class="w" id="person"></div></section>
+<section id="collaborators" data-v="collaborators"><div class="w co"><h2 id="coh">Collaborators</h2><p>Each nucleus is a colleague, and each yellow track is a paper, editorial or letter that someone in the lab wrote with them. Select a nucleus to see the list.</p>
+<ul id="al" hidden></ul><div id="co"></div><p id="rest"></p></div></section>
 
 <style>
 .fund{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px}.fund ul{list-style:none;margin:0;padding:0}.fund li{border-top:1px solid var(--line);padding-block:20px 26px}.fund li b{font-size:20px;font-weight:400;display:block;line-height:1.3}
 #contact{background:var(--deep);color:#fff}#contact a{color:var(--pink)}.c{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px 64px}.c ul{padding-left:20px;margin:18px 0 0}.c li{margin-block:8px;max-width:60ch}.c address{font-style:normal;display:grid;gap:22px}
-footer{background:var(--deep);color:#b0d1d6;font-size:15px;padding-block:0 32px}
+footer{background:var(--deep);color:#b0d1d6;font-size:15px;padding-block:32px}
 @media(max-width:760px){.fund,.c{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="projects" style="padding-top:0"><div class="w fund"><h2>Projects and community</h2><ul>
+<section id="projects" data-v="research" style="padding-top:0"><div class="w fund"><h2>Projects and community</h2><ul>
 <li><b>Stochastic particle-based anomalous reaction-diffusion models for radiation therapy</b>PRIN 2022 PNRR. PI: Cordoni</li>
 <li><b>Towards Genomic Adjusted Particle Therapy</b>INFN. PI: Cordoni</li>
 <li><b>Sex differences in chromosomal aberrations in lymphocytes exposed to galactic cosmic radiation</b>ESA-IBPER. PI: Cordoni</li>
 <li><b>International Workshop on Microdosimetry for Particle Therapy</b>We co-authored the editorials for the <a href="https://doi.org/10.1002/pro6.70054">third</a> and <a href="https://doi.org/10.1002/pro6.70118">fourth</a> workshops, the latest held on 8 June 2026.</li>
 </ul></div></section>
 
-<section id="contact"><div class="w c"><div><h2>Work with us</h2><p style="margin-top:16px">We would like to hear from groups who have:</p>
+<section id="contact" data-v="contact"><div class="w c"><div><h2>Work with us</h2><p style="margin-top:16px">We would like to hear from groups who have:</p>
 <ul><li>a beam or radiation field that needs microdosimetric characterization</li><li>cell-survival or DNA-damage data to test models against, especially at high LET, high dose rate or low oxygen</li><li>clinical cohorts where radiation quality may explain toxicity</li><li>mathematical or machine-learning methods looking for a hard biological problem</li></ul></div>
 <address><div><h3>Experiments, microdosimetry, transport</h3>Marta Missiaggia<br><a href="mailto:Marta.Missiaggia@lsu.edu">Marta.Missiaggia@lsu.edu</a><br>225-578-3006<br>459-A Nicholson Hall, Baton Rouge, LA 70803</div>
 <div><h3>Mathematical and computational modeling</h3>Francesco G. Cordoni<br><a href="mailto:francesco.cordoni@lsu.edu">francesco.cordoni@lsu.edu</a><br>225-578-2698<br>Patrick F. Taylor Hall, Baton Rouge, LA 70803</div></address></div></section>
 <footer><div class="w">STRAND Lab: Stochastic Radiation Biophysics and Modeling, Louisiana State University</div></footer>
 
+<script src="people.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-
-/* ---------- Beam's-eye view ---------- */
-const names={1:'Similar to high-energy protons entering the body',10:'Similar to protons near the end of their range',100:'Similar to carbon ions near the Bragg peak'};
-let L=100;const cv=$('slide'),R=5,AREA=Math.PI*R*R;
-function slide(){
-  const D=+$('dose').value,W=cv.clientWidth,H=cv.clientHeight,k=Math.min(devicePixelRatio||1,2),s=W<700?6.5:8.5;
-  if(!W)return;cv.width=W*k;cv.height=H*k;const c=cv.getContext('2d');c.scale(k,k);
-  const probe=n=>{const e=document.createElement('i');e.style.color=`var(${n})`;document.body.append(e);const v=getComputedStyle(e).color;e.remove();return v};
-  const nuc=probe('--cell'),str=probe('--dust'),w=W/s,h=H/s,r=rng(7),cells=[];
-  const px=14.5,py=12.6;for(let j=0;j*py<h+py;j++)for(let i=0;i*px<w+px;i++)cells.push({x:i*px+(j%2?px/2:0)+(r()-.5)*3,y:j*py+2+(r()-.5)*2,n:0});
-  const g=.25,gw=Math.ceil(w/g)+1,gh=Math.ceil(h/g)+1,id=new Int16Array(gw*gh).fill(-1);
-  cells.forEach((q,i)=>{for(let y=Math.max(0,Math.ceil((q.y-R)/g));y<=Math.min(gh-1,(q.y+R)/g);y++)for(let x=Math.max(0,Math.ceil((q.x-R)/g));x<=Math.min(gw-1,(q.x+R)/g);x++)if((x*g-q.x)**2+(y*g-q.y)**2<=R*R)id[y*gw+x]=i});
-  const flu=D/(.1602*L),N=Math.round(flu*w*h),ins=[],out=[];           // D[Gy] = 0.1602 * LET[keV/um] * fluence[1/um2]
-  for(let i=0;i<N;i++){const x=r()*w,y=r()*h,q=id[Math.round(y/g)*gw+Math.round(x/g)];if(q>=0){cells[q].n++;ins.push(x,y)}else out.push(x,y)}
-  c.fillStyle=nuc;for(const q of cells){c.beginPath();c.arc(q.x*s,q.y*s,R*s,0,7);c.fill()}
-  const d=.62*L**.36,dots=(a,f,al)=>{c.fillStyle=f;c.globalAlpha=al;for(let i=0;i<a.length;i+=2)if(L<5)c.fillRect(a[i]*s,a[i+1]*s,1.2,1.2);else{c.beginPath();c.arc(a[i]*s,a[i+1]*s,d,0,7);c.fill()}c.globalAlpha=1};
-  dots(out,str,L<5?.5:.95);dots(ins,'#ffd83d',1);
-  const full=cells.filter(q=>q.x>R&&q.y>R&&q.x<w-R&&q.y<h-R).map(q=>q.n*.1602*L/AREA),m=flu*AREA;
-  $('dv').textContent=D.toFixed(1)+' Gy';$('lname').textContent=names[L];
-  $('read').innerHTML=`<b>About ${m<10?m.toFixed(1):Math.round(m)} tracks per nucleus.</b> Individual nuclei in this view receive from ${Math.min(...full).toFixed(1)} to ${Math.max(...full).toFixed(1)} Gy.`;
-}
-$('lets').onclick=e=>{const b=e.target.closest('button');if(!b)return;L=+b.dataset.l;for(const x of $('lets').children)x.setAttribute('aria-pressed',x===b);slide()};
-let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(slide)};
-$('dose').oninput=later;const roSlide=new ResizeObserver(later);roSlide.observe(cv);
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',later);
-const moTheme=new MutationObserver(later);moTheme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
 /* ---------- GSM2 kinetics (Gillespie) ---------- */
 const rate={r:2,a:.05,b:.03},T=2;let seed=11;       // per hour, illustrative
@@ -282,8 +244,33 @@ const co=[
 const every=new Set(pubs.flatMap(p=>p.a).filter(a=>!/^(Missiaggia|Cordoni) /.test(a)));
 const hits=(k,sd)=>{const u=rng(sd*97+5),o=[];let g=0;while(o.length<k&&g++<9000){const a=u()*6.283,d=Math.sqrt(u())*40,x=50+d*Math.cos(a),y=50+d*Math.sin(a);if(o.every(q=>Math.hypot(q[0]-x,q[1]-y)>(g<6000?11.5:9)))o.push([x,y])}return o.map(q=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="4.2" fill="#ffd83d"/>`).join('')};
 $('co').innerHTML=co.map(c=>[...c,pubs.filter(p=>p.a.includes(c[0])).length]).sort((a,b)=>b[3]-a[3]).map(([k,name,at,m],i)=>`<button data-a="${esc(k)}" aria-label="${esc(name)}${at?', '+esc(at):''}: ${m} shared ${m===1?'publication':'publications'}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/>${hits(m,i+1)}</svg><span><b>${esc(name)}</b>${esc(at)}</span></button>`).join('');
-$('co').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('tags').firstChild.click();$('q').value=b.dataset.a;list();$('publications').scrollIntoView()};
+$('co').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('tags').firstChild.click();$('q').value=b.dataset.a;list();location.hash='publications'};
 $('rest').textContent=`And more than ${Math.floor((every.size-co.length)/50)*50} other co-authors across our publications.`;
 if(alumni.length){$('coh').textContent='Past students and collaborators';$('al').hidden=false;$('al').innerHTML=alumni.map(a=>`<li><b>${esc(a[0])}</b>${a.slice(1).map(esc).join('. ')}</li>`).join('')}
+
+/* ---------- People: the text lives in people.js ---------- */
+const team=window.people||[];
+const photo=(p,i)=>`<div class="ph c${[0,1,2,1,2,0][i%6]}"><span aria-hidden="true">${esc(p.name.split(' ').filter(w=>!/\.$/.test(w)).map(w=>w[0]).join(''))}</span>${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}">`:''}${p.pi?'<span class="pi">Principal Investigator</span>':''}</div>`;
+$('cards').innerHTML=team.map((p,i)=>`<a class="card" href="#${esc(p.id)}">${photo(p,i)}<b>${esc(p.name)}</b><span>${esc(p.role)}</span></a>`).join('');
+function person(p){
+  const row=(t,v)=>`<div><dt>${t}</dt><dd${v?'':' class="no"'}>${v||'Coming soon'}</dd></div>`,mine=p.author?pubs.filter(x=>x.a.includes(p.author)):[];
+  $('person').innerHTML=`<a href="#people">All people</a><div class="one">${photo(p,team.indexOf(p))}<div><h2>${esc(p.name)}</h2><p>${esc(p.role)}</p><dl>`+
+    row('About',esc(p.about||''))+row('Interests',esc(p.interests||''))+row('Education',esc(p.education||''))+
+    row('Email',p.email?`<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:'')+
+    row('Links',(p.links||[]).map(l=>`<a href="${esc(l[1])}">${esc(l[0])}</a>`).join(''))+
+    (mine.length?row('Publications',`<ul>${mine.slice(0,5).map(x=>`<li><a href="${esc(x.u)}">${esc(x.t)}</a><br><span class="note">${esc(x.j)}, ${x.y}</span></li>`).join('')}</ul><a href="#publications" id="allof">See all ${mine.length} in the publication list</a>`):'')+'</dl></div></div>';
+  if(mine.length)$('allof').onclick=()=>{$('tags').firstChild.click();$('q').value=p.author;list()};
+}
+/* ---------- Tabs: one page at a time, each with its own address ---------- */
+const views=new Set([...document.querySelectorAll('[data-v]')].map(e=>e.dataset.v));
+function route(){
+  const h=location.hash.slice(1),p=team.find(x=>x.id===h),v=p?'person':views.has(h)&&h!=='person'?h:'home';
+  if(p)person(p);
+  for(const e of document.querySelectorAll('[data-v]'))e.classList.toggle('on',e.dataset.v===v);
+  let name='';for(const a of document.querySelectorAll('nav a')){const on=a.hash==='#'+(p?'people':v);if(on){a.setAttribute('aria-current','page');name=a.textContent}else a.removeAttribute('aria-current')}
+  document.title=p?p.name+' | STRAND Lab':v==='home'?'STRAND Lab':name+' | STRAND Lab';
+  scrollTo({top:0,behavior:'instant'});
+}
+addEventListener('hashchange',route);addEventListener('load',()=>scrollTo({top:0,behavior:'instant'}));route();
 }
 </script></body></html>
