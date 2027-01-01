@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>GSM² explorer | STRAND Lab</title>
+<meta name="claude:search" content="Interactive explorer for the GSM2 radiobiological model from the STRAND Lab at Louisiana State University. Pick a particle beam, a dose and a tumour spheroid size, and see the simulated cross-section over time, cell survival curves and the spread of dose between cells. Dark teal with yellow and pink accents.">
+<meta name="description" content="Pick a beam, a dose and a spheroid size and see what the GSM2 model predicts: cell survival, the spread of dose between cells, and the spheroid over four days.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../logo/strand-icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="explorer.css">
+</head><body>
+<header class="top">
+  <div class="w">
+    <a class="back" href="https://strand-lab-lsu.github.io/#code">← STRAND Lab</a>
+    <h1>GSM<sup>2</sup> explorer</h1>
+    <p>Choose a beam, a dose and a spheroid size. Every number and every picture below comes from
+    <a href="https://github.com/francescogcordoni/GSM2_Julia">GSM2_Julia</a>, run ahead of time over the whole grid of settings —
+    the page itself runs no simulation, it reads the results.</p>
+  </div>
+</header>
+
+<section class="w panel">
+  <div class="controls">
+    <div class="ctl">
+      <label for="beam">Particle and energy</label>
+      <select id="beam"></select>
+      <p class="hint" id="beamHint"></p>
+    </div>
+    <div class="ctl">
+      <label for="dose">Dose: <output id="doseOut"></output></label>
+      <input type="range" id="dose" min="0" max="4" step="1" value="1">
+      <p class="hint">Prescribed dose, delivered in a single fraction</p>
+    </div>
+    <div class="ctl">
+      <label for="radius">Spheroid radius: <output id="radOut"></output></label>
+      <input type="range" id="radius" min="0" max="2" step="1" value="0">
+      <p class="hint" id="radHint"></p>
+    </div>
+  </div>
+
+  <div class="figs">
+    <figure class="spheroid">
+      <figcaption>Mid-plane slice through the spheroid</figcaption>
+      <canvas id="map" role="img" aria-label="Cross-section of the spheroid, each dot a cell, coloured by its state"></canvas>
+      <div class="play">
+        <button class="btn" id="playBtn" aria-label="Play or pause">Play</button>
+        <input type="range" id="time" min="0" max="5" step="1" value="0" aria-label="Time after irradiation">
+        <output id="timeOut"></output>
+      </div>
+      <ul class="legend">
+        <li><i class="c1"></i>G0, resting</li>
+        <li><i class="c2"></i>G1</li>
+        <li><i class="c3"></i>S</li>
+        <li><i class="c4"></i>G2 or M</li>
+        <li><i class="c5"></i>doomed</li>
+      </ul>
+      <p class="hint">A doomed cell carries a lethal lesion: it still occupies its site and is removed after a delay.</p>
+    </figure>
+
+    <div class="side">
+      <figure>
+        <figcaption>Cells over time</figcaption>
+        <svg id="growth" role="img" aria-label="Number of cells against time, irradiated against unirradiated"></svg>
+        <p class="hint">Shaded bands: the spread over 6 repeats of the same setting.</p>
+      </figure>
+      <figure>
+        <figcaption>Dose per cell</figcaption>
+        <svg id="spread" role="img" aria-label="Histogram of the dose received by individual cells"></svg>
+        <p class="hint" id="spreadHint"></p>
+      </figure>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+</section>
+
+<section class="w panel">
+  <h2>Survival against dose</h2>
+  <p>Clonogenic surviving fraction for the spheroid size you chose. The curve bends differently for each
+  beam because the same dose is delivered in fewer, denser tracks as the LET rises.</p>
+  <figure><svg id="lq" role="img" aria-label="Surviving fraction against dose for each beam, logarithmic scale"></svg></figure>
+</section>
+
+<section class="w panel last">
+  <h2>What you are looking at</h2>
+  <div class="cols">
+    <div>
+      <h3>The chain of steps</h3>
+      <ol class="steps">
+        <li><b>Tracks</b> Particles are sampled across the spheroid; each one deposits energy around its path with the Kiefer–Chatterjee amorphous track model.</li>
+        <li><b>Lesions</b> In every domain of every nucleus, sublethal (X) and lethal (Y) lesions are drawn from a Poisson distribution of the local specific energy.</li>
+        <li><b>GSM²</b> Each cell's lesions repair, misrepair or pair up into a lethal one; the model gives the exact probability that the cell completes repair.</li>
+        <li><b>Cells</b> An agent-based model then follows the survivors through the cell cycle: division, contact inhibition, and the delayed removal of doomed cells.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Settings held fixed</h3>
+      <ul class="fixed">
+        <li>V79-like GSM² parameters fitted to phase-specific survival data, domain radius 0.8 µm, nucleus radius 7.2 µm</li>
+        <li>Cell radius 15 µm, oxygen from the analytic diffusion profile of the spheroid</li>
+        <li>Constant LET across the target, single fraction, delayed-death fate model</li>
+        <li>6 repeats per setting; the spatial view shows the first repeat</li>
+      </ul>
+      <p class="note" id="prov"></p>
+      <p><a class="btn wide" href="https://github.com/francescogcordoni/GSM2_Julia">GSM2_Julia on GitHub</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot"><div class="w">STRAND Lab, Louisiana State University</div></footer>
+<script src="explorer.js" defer></script>
+</body></html>

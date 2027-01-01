@@ -1,5 +1,5 @@
 /* Our software. Each entry appears on the Code page, and in the Research panel named in "area".
-   area: "simulate" or "model".   logo: "monas", "gsm2" or "".
+   area: "simulate" or "model".   logo: "monas", "gsm2" or "".   demo: a page on this site that shows the code at work, or leave it out.
    parts: optional list of [name, what it does, link].
    To add a repository, copy one entry from { to }, and change the text between the quotes. Link only public repositories. */
 window.code = [
@@ -26,6 +26,7 @@ window.code = [
     language: "Julia",
     license: "",
     link: "https://github.com/francescogcordoni/GSM2_Julia",
+    demo: "gsm2/",
     paper: "https://arxiv.org/abs/2604.27630",
     parts: []
   }

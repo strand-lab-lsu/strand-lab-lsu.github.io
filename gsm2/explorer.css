@@ -1,0 +1,65 @@
+/* GSM2 explorer — same palette as the STRAND Lab site */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#03171b);--ink:light-dark(#06242a,#e8f2f3);--soft:light-dark(#48636a,#9ebbc0);
+  --deep:light-dark(#022e36,#052a31);--line:light-dark(#cbdbde,#1f444b);--tint:light-dark(#ffc9c1,#5a2f33);
+  --gold:#ffd83d;--pink:#ff9f94;--cell:#0c5964;--link:light-dark(#07606c,#86d2dc);
+  --g0:#8aa6ac;--g1:#0c5964;--s:#2f8f9b;--g2:#ffd83d;--dead:#ff9f94}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:300;line-height:1.08;letter-spacing:-.022em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,58px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:22px;font-weight:400}
+p{margin:0;max-width:66ch}a{color:var(--link);text-underline-offset:3px}
+.w{max-width:1180px;margin:auto;padding-inline:clamp(16px,3vw,32px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.top{background:var(--deep);color:#fff;padding-block:24px clamp(32px,5vw,56px)}
+.top p{color:#d0e5e8;margin-top:16px;max-width:72ch}.top a{color:var(--pink)}
+.back{display:inline-block;margin-bottom:24px;text-decoration:none;font-size:16px}
+.back:hover{text-decoration:underline}
+.top h1 sup{font-size:.55em;vertical-align:super}
+
+.panel{padding-block:clamp(36px,5vw,64px)}.panel.last{padding-bottom:clamp(48px,6vw,80px)}
+.panel h2+p{margin-top:14px;margin-bottom:28px}
+
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;
+  border-block:1px solid var(--line);padding-block:24px;margin-bottom:32px}
+.ctl label{display:block;font-weight:500;margin-bottom:10px}
+.hint{font-size:14.5px;color:var(--soft);margin-top:8px}
+select,input[type=range]{width:100%;font:inherit;color:inherit}
+select{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+input[type=range]{height:44px;accent-color:var(--cell);margin:0}
+output{font-variant-numeric:tabular-nums;font-weight:500}
+
+.figs{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 40px}
+figure{margin:0}figcaption{font-weight:500;margin-bottom:10px}
+#map{width:100%;aspect-ratio:1;display:block;background:light-dark(#f4f8f9,#08222a);border-radius:14px}
+.play{display:flex;align-items:center;gap:14px;margin-top:12px}
+.play input{flex:1}
+.btn{min-height:44px;padding:8px 20px;border:1px solid var(--line);background:transparent;color:inherit;
+  font:inherit;border-radius:99px;cursor:pointer}
+.btn:hover{border-color:currentColor}.btn.wide{display:inline-block;margin-top:18px;text-decoration:none}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:14px 0 0;font-size:14.5px;color:var(--soft)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.c1{background:var(--g0)}.c2{background:var(--g1)}.c3{background:var(--s)}.c4{background:var(--g2)}.c5{background:var(--dead)}
+.side{display:grid;gap:28px;align-content:start}
+#growth,#spread,#lq{width:100%;display:block}
+#growth{height:240px}#spread{height:170px}#lq{height:clamp(300px,42vh,420px)}
+svg text{fill:var(--soft);font-size:13px}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px;margin-top:36px;
+  border-top:1px solid var(--line);padding-top:24px}
+.stat b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:300;letter-spacing:-.03em;line-height:1.1}
+.stat span{font-size:15px;color:var(--soft)}
+.stat.hi b{color:var(--cell)}
+
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;margin-top:24px}
+.steps,.fixed{margin:14px 0 0;padding-left:20px}.steps li,.fixed li{margin-block:10px}
+.steps b{font-weight:500}
+.note{font-size:14.5px;color:var(--soft);margin-top:18px}
+.foot{background:var(--deep);color:#b0d1d6;font-size:15px;padding-block:28px}
+
+@media(max-width:900px){.figs,.cols{grid-template-columns:minmax(0,1fr)}
+  .controls{grid-template-columns:minmax(0,1fr);gap:20px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
