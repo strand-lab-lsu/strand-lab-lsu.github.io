@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>STRAND Lab</title>
-<meta name="claude:search" content="Website of STRAND Lab, a joint radiation biophysics lab at Louisiana State University, led by Marta Missiaggia and Francesco G. Cordoni. Covers microdosimetry, radiation transport and stochastic radiobiological modeling, with separate tabs for research, an interactive damage model, a searchable publication list, people with their own pages, collaborators, funding and contact details. Dark teal and white with yellow and salmon pink accents and light type.">
+<meta name="claude:search" content="Website of STRAND Lab, a joint radiation biophysics lab at Louisiana State University, led by Marta Missiaggia and Francesco G. Cordoni. Covers microdosimetry, radiation transport and stochastic radiobiological modeling, with separate tabs for research, an interactive damage model, a searchable publication list, people with their own pages, collaborators, news with upcoming conferences and LinkedIn posts, funding and contact details. Dark teal and white with yellow and salmon pink accents and light type.">
 <meta name="description" content="A joint LSU lab on experimental and computational radiation transport, microdosimetry, and mathematical modeling of radiation damage.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%23022e36%22/%3E%3Cg%20transform=%22translate(6.4%206.4)%20scale(.8)%22%3E%3Cpath%20d=%22M43.31%2015.23A12.2%2012.2%200%201%200%2024.16%2029.15%22%20fill=%22none%22%20stroke=%22%23ffffff%22%20stroke-width=%226.4%22/%3E%3Ccircle%20cx=%2243.31%22%20cy=%2215.23%22%20r=%223.2%22%20fill=%22%23ffffff%22/%3E%3Cpath%20d=%22M20.69%2048.77A12.2%2012.2%200%201%200%2039.84%2034.85%22%20fill=%22none%22%20stroke=%22%23ffffff%22%20stroke-width=%226.4%22/%3E%3Ccircle%20cx=%2220.69%22%20cy=%2248.77%22%20r=%223.2%22%20fill=%22%23ffffff%22/%3E%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%225%22%20fill=%22%23ffd83d%22/%3E%3C/g%3E%3C/svg%3E">
@@ -36,7 +36,7 @@ nav a.home{display:flex;align-items:center;gap:8px;letter-spacing:.02em;font-siz
 #mt{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:.22em}#mt:hover{color:var(--link)}#mt:focus-visible{outline:3px solid var(--gold);outline-offset:4px}#mt span{width:.42em;height:.42em;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat}#mt[aria-expanded=true] span{background-size:100% 2px,0 0}section.on{padding-top:clamp(48px,7vw,88px)}
 </style>
 <header>
-<nav class="w" aria-label="Main"><a class="home" href="#home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M43.31 15.23A12.2 12.2 0 1 0 24.16 29.15" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="43.31" cy="15.23" r="3.2" fill="currentColor"/><path d="M20.69 48.77A12.2 12.2 0 1 0 39.84 34.85" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="20.69" cy="48.77" r="3.2" fill="currentColor"/><circle cx="32" cy="32" r="5" fill="var(--gold)"/></svg>STRAND Lab</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#people">People</a><a href="#collaborators">Collaborators</a><a href="#contact">Contact</a></nav>
+<nav class="w" aria-label="Main"><a class="home" href="#home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M43.31 15.23A12.2 12.2 0 1 0 24.16 29.15" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="43.31" cy="15.23" r="3.2" fill="currentColor"/><path d="M20.69 48.77A12.2 12.2 0 1 0 39.84 34.85" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="20.69" cy="48.77" r="3.2" fill="currentColor"/><circle cx="32" cy="32" r="5" fill="var(--gold)"/></svg>STRAND Lab</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#people">People</a><a href="#collaborators">Collaborators</a><a href="#news">News</a><a href="#contact">Contact</a></nav>
 <div data-v="home"><div class="w top"><div><h1>We study why the same radiation dose can do different damage</h1>
 <p>STRAND, the Stochastic Radiation Biophysics and Modeling lab, is a joint lab at Louisiana State University. We measure and simulate how radiation deposits energy at the scale of a cell, and build the mathematics that turns those deposits into DNA damage, cell survival and clinical outcome.</p></div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M43.31 15.23A12.2 12.2 0 1 0 24.16 29.15" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="43.31" cy="15.23" r="3.2" fill="currentColor"/><path d="M20.69 48.77A12.2 12.2 0 1 0 39.84 34.85" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="20.69" cy="48.77" r="3.2" fill="currentColor"/><circle cx="32" cy="32" r="5" fill="var(--gold)"/></svg></div></div>
 </header>
@@ -119,6 +119,17 @@ nav a.home{display:flex;align-items:center;gap:8px;letter-spacing:.02em;font-siz
 <ul id="al" hidden></ul><div id="co"></div><p id="rest"></p></div></section>
 
 <style>
+.ev{list-style:none;margin:36px 0 0;padding:0}.ev li{border-top:1px solid var(--line);padding-block:22px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:4px 32px}.ev time{font-size:20px;font-weight:300}.ev b{font-weight:400;font-size:24px;line-height:1.25;display:block}.ev .who{color:var(--soft)}
+#past:not(:empty){margin-top:48px}#past .ev b{font-size:19px}#past .ev time{font-size:17px}#past .ev{margin-top:20px}
+#social{background:var(--tint)}#social .note{color:var(--ink)}.li{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.li a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:99px;background:#022e36;color:#fff;text-decoration:none}.li a:hover{text-decoration:underline}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:28px;margin-top:36px}.posts iframe{width:100%;height:560px;border:0;border-radius:12px;background:#fff;display:block}.posts a{display:inline-block;margin-top:8px;color:var(--ink)}
+@media(max-width:700px){.ev li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="events" data-v="news"><div class="w"><h2>Where you will find us</h2><p style="margin-top:16px">Conferences we will attend and places we will visit. If you will be there too, write to us and let's meet.</p>
+<div id="next"></div><div id="past"></div></div></section>
+<section id="social" data-v="news"><div class="w"><h2>On LinkedIn</h2><div id="li" class="li"></div><div id="posts" class="posts"></div><p id="nopost" style="margin-top:20px" hidden>Posts coming soon.</p></div></section>
+
+<style>
 .fund{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px}.fund ul{list-style:none;margin:0;padding:0}.fund li{border-top:1px solid var(--line);padding-block:20px 26px}.fund li b{font-size:20px;font-weight:400;display:block;line-height:1.3}
 #contact{background:var(--deep);color:#fff}#contact a{color:var(--pink)}.c{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px 64px}.c ul{padding-left:20px;margin:18px 0 0}.c li{margin-block:8px;max-width:60ch}.c address{font-style:normal;display:grid;gap:22px}
 footer{background:var(--deep);color:#b0d1d6;font-size:15px;padding-block:32px}
@@ -137,7 +148,7 @@ footer{background:var(--deep);color:#b0d1d6;font-size:15px;padding-block:32px}
 <div><h3>Mathematical and computational modeling</h3>Francesco G. Cordoni<br><a href="mailto:francesco.cordoni@lsu.edu">francesco.cordoni@lsu.edu</a><br>225-578-2698<br>Patrick F. Taylor Hall, Baton Rouge, LA 70803</div></address></div></section>
 <footer><div class="w">STRAND Lab: Stochastic Radiation Biophysics and Modeling, Louisiana State University</div></footer>
 
-<script src="people.js"></script>
+<script src="people.js"></script><script src="news.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -259,6 +270,20 @@ function person(p){
     (mine.length?row('Publications',`<ul>${mine.slice(0,5).map(x=>`<li><a href="${esc(x.u)}">${esc(x.t)}</a><br><span class="note">${esc(x.j)}, ${x.y}</span></li>`).join('')}</ul><a href="#publications" id="allof">See all ${mine.length} in the publication list</a>`):'')+'</dl></div></div>';
   if(mine.length)$('allof').onclick=()=>{$('tags').firstChild.click();$('q').value=p.author;list()};
 }
+/* ---------- News: the text lives in news.js ---------- */
+const web=u=>/^https:\/\//.test(u||'')?u:'',day=t=>new Date(t+'T12:00:00'),D=(d,o)=>d.toLocaleDateString('en-US',o);
+const when=e=>{const a=day(e.from),b=e.to&&e.to!==e.from?day(e.to):null,M={month:'long',day:'numeric'},Y={...M,year:'numeric'};
+  if(!b)return D(a,Y);if(a.getFullYear()!==b.getFullYear())return D(a,Y)+' to '+D(b,Y);
+  return a.getMonth()===b.getMonth()?`${D(a,M)}\u2013${b.getDate()}, ${b.getFullYear()}`:`${D(a,M)} to ${D(b,Y)}`};
+const evs=(window.events||[]).filter(e=>e&&e.what&&!isNaN(day(e.from))),now=new Date();now.setHours(0,0,0,0);
+const ahead=evs.filter(e=>day(e.to||e.from)>=now).sort((a,b)=>day(a.from)-day(b.from)),gone=evs.filter(e=>day(e.to||e.from)<now).sort((a,b)=>day(b.from)-day(a.from));
+const evList=l=>'<ul class="ev">'+l.map(e=>`<li><time>${esc(when(e))}</time><div><b>${web(e.link)?`<a href="${esc(e.link)}">${esc(e.what)}</a>`:esc(e.what)}</b>${esc(e.where||'')}${e.who?`<br><span class="who">Who: ${esc(e.who)}</span>`:''}${e.note?`<br>${esc(e.note)}`:''}</div></li>`).join('')+'</ul>';
+$('next').innerHTML=ahead.length?evList(ahead):'<ul class="ev"><li><time>2027</time><div><b>Dates coming soon</b></div></li></ul>';
+if(gone.length)$('past').innerHTML='<h3>Past</h3>'+evList(gone);
+$('li').innerHTML=(window.linkedin||[]).filter(l=>web(l[1])).map(l=>`<a href="${esc(l[1])}">${esc(l[0])}</a>`).join('');
+const urn=u=>{const m=/(activity|share|ugcPost)[:-](\d{10,})/.exec(decodeURIComponent(u));return m?`urn:li:${m[1]}:${m[2]}`:''};
+const posts=(window.posts||[]).map(u=>[web(u),urn(u)]).filter(x=>x[0]&&x[1]);$('nopost').hidden=!!posts.length;
+let shown=false;const showPosts=()=>{if(shown)return;shown=true;$('posts').innerHTML=posts.map(x=>`<div><iframe loading="lazy" title="LinkedIn post" src="https://www.linkedin.com/embed/feed/update/${esc(x[1])}"></iframe><a href="${esc(x[0])}">Open on LinkedIn</a></div>`).join('')};   // loaded only when News is opened
 /* ---------- Research: clicking Model opens the GSM2 figure below ---------- */
 function model(open){$('model').hidden=!open;for(const b of [$('mt'),$('mb')])b.setAttribute('aria-expanded',open);$('mb').textContent=open?'Hide the GSM² figure':'See GSM² at work';
   if(open)$('model').scrollIntoView({block:'start'})}
@@ -267,7 +292,7 @@ $('mt').onclick=$('mb').onclick=()=>model($('model').hidden);
 const views=new Set([...document.querySelectorAll('[data-v]')].map(e=>e.dataset.v));
 function route(){
   const h=location.hash.slice(1),p=team.find(x=>x.id===h),v=p?'person':h==='model'?'research':views.has(h)&&h!=='person'?h:'home';
-  if(p)person(p);
+  if(p)person(p);if(v==='news')showPosts();
   for(const e of document.querySelectorAll('[data-v]'))e.classList.toggle('on',e.dataset.v===v);
   let name='';for(const a of document.querySelectorAll('nav a')){const on=a.hash==='#'+(p?'people':v);if(on){a.setAttribute('aria-current','page');name=a.textContent}else a.removeAttribute('aria-current')}
   document.title=p?p.name+' | STRAND Lab':v==='home'?'STRAND Lab':name+' | STRAND Lab';
