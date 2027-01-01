@@ -21,6 +21,7 @@ Edit a file on GitHub with the pencil button and commit. The site republishes in
 | People: text, photos, links, new members | `people.js`; pictures go in the `photos` folder |
 | Conferences, visits, LinkedIn links and posts | `news.js` |
 | Software and repository links | `code.js` |
+| LSU logo | Add the official white version to the `logo` folder as `lsu-white.svg` or `lsu-white.png` |
 | "Latest", projects | `index.html`: search for the text you see on the page |
 | Colours | `index.html`: the first lines of the style section |
 
