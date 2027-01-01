@@ -25,9 +25,8 @@ output,.n{font-variant-numeric:tabular-nums}.note{font-size:15px;color:var(--sof
 
 <style>
 header{background:var(--deep);color:#fff}header .note{color:#b0d1d6}header .ctl b{font-weight:500}nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-block:20px}
-.brand{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;padding-bottom:10px}
-/* Official LSU logo: keep it at least 144px wide, with clear space around it and away from other logos. */
-nav a.lsu{border:0;padding:0}.lsu img{display:block;width:176px;height:auto}@media(max-width:480px){.lsu img{width:150px}}
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-right:auto}nav a.uni{border:0;border-left:1px solid #4a8c96;padding:8px 0 8px 20px}
+@media(max-width:1080px){.brand{width:100%;padding-bottom:6px}}@media(max-width:480px){nav a.uni{border:0;padding:0}}
 nav .home svg{width:38px;height:38px;margin-left:-10px}nav a{color:#fff;font-size:16px;text-decoration:none;padding-block:10px}nav a{border-bottom:2px solid transparent;transition:color .2s,border-color .2s}nav a:hover,nav a:focus-visible{color:var(--pink);border-color:var(--pink)}
 .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 64px;align-items:center;padding-block:clamp(40px,7vw,96px) clamp(56px,8vw,112px)}.top p{color:#d0e5e8;margin-top:28px;font-size:19px}.top svg{width:min(100%,420px);justify-self:end}
 h1{color:var(--pink);font-size:clamp(38px,5.4vw,64px);line-height:1.04}
@@ -39,7 +38,7 @@ nav a.home{display:flex;align-items:center;gap:8px;letter-spacing:.02em;font-siz
 .op{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:.22em}.op:hover{color:var(--link)}.op:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.op span{width:.42em;height:.42em;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat}.op[aria-expanded=true] span{background-size:100% 2px,0 0}section.on{padding-top:clamp(48px,7vw,88px)}
 </style>
 <header>
-<nav class="w" aria-label="Main"><div class="brand"><a class="home" href="#home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M43.31 15.23A12.2 12.2 0 1 0 24.16 29.15" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="43.31" cy="15.23" r="3.2" fill="currentColor"/><path d="M20.69 48.77A12.2 12.2 0 1 0 39.84 34.85" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="20.69" cy="48.77" r="3.2" fill="currentColor"/><circle cx="32" cy="32" r="5" fill="var(--gold)"/></svg>STRAND Lab</a><a class="lsu" href="https://www.lsu.edu/"><img src="logo/lsu-full-name-gold.png" width="1607" height="700" alt="LSU, Louisiana State University"></a></div><a href="#research">Research</a><a href="#publications">Publications</a><a href="#code">Code</a><a href="#people">People</a><a href="#collaborators">Collaborators</a><a href="#news">News</a><a href="#contact">Contact</a></nav>
+<nav class="w" aria-label="Main"><div class="brand"><a class="home" href="#home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M43.31 15.23A12.2 12.2 0 1 0 24.16 29.15" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="43.31" cy="15.23" r="3.2" fill="currentColor"/><path d="M20.69 48.77A12.2 12.2 0 1 0 39.84 34.85" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="20.69" cy="48.77" r="3.2" fill="currentColor"/><circle cx="32" cy="32" r="5" fill="var(--gold)"/></svg>STRAND Lab</a><a class="uni" href="https://www.lsu.edu/">Louisiana State University</a></div><a href="#research">Research</a><a href="#publications">Publications</a><a href="#code">Code</a><a href="#people">People</a><a href="#collaborators">Collaborators</a><a href="#news">News</a><a href="#contact">Contact</a></nav>
 <div data-v="home"><div class="w top"><div><h1>We study why the same radiation dose can do different damage</h1>
 <p>STRAND, the Stochastic Radiation Biophysics and Modeling lab, is a joint lab at Louisiana State University. We measure and simulate how radiation deposits energy at the scale of a cell, and build the mathematics that turns those deposits into DNA damage, cell survival and clinical outcome.</p></div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M43.31 15.23A12.2 12.2 0 1 0 24.16 29.15" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="43.31" cy="15.23" r="3.2" fill="currentColor"/><path d="M20.69 48.77A12.2 12.2 0 1 0 39.84 34.85" fill="none" stroke="currentColor" stroke-width="6.4"/><circle cx="20.69" cy="48.77" r="3.2" fill="currentColor"/><circle cx="32" cy="32" r="5" fill="var(--gold)"/></svg></div></div>
 </header>
@@ -120,6 +119,8 @@ nav a.home{display:flex;align-items:center;gap:8px;letter-spacing:.02em;font-siz
 <section id="code" data-v="code"><div class="w"><h2>Code</h2><p style="margin-top:16px">The software behind our papers, free to read and try. If you use it, please cite the paper that goes with it.</p><div id="sw"></div></div></section>
 
 <style>
+/* Official LSU logo: keep it at least 144px wide, with clear space around it and away from other logos. */
+#people.on{padding-top:0}.ptop{background:var(--deep);color:#fff;padding-block:clamp(28px,4vw,48px) clamp(36px,5vw,60px)}.ptop .w{display:flex;align-items:center;justify-content:space-between;gap:32px}.lsu{flex:none}.lsu img{display:block;width:clamp(150px,20vw,240px);height:auto}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:64px 32px;margin-top:44px}
 /* First row: the two PIs, photo with text beside it. Everyone's photo is the same size. */
 .card .tx{display:grid;gap:4px;align-content:start}.card .tx span{color:var(--soft);font-size:16px;line-height:1.4}.card .in{margin-top:10px}
@@ -139,7 +140,7 @@ nav a.home{display:flex;align-items:center;gap:8px;letter-spacing:.02em;font-siz
 #co svg{width:min(100%,104px);aspect-ratio:1;display:block;transition:scale .2s}#co circle:first-child{fill:var(--cell)}#co button:hover svg{scale:1.08}#co button:hover b{text-decoration:underline}#co span{font-size:14px}#co b{display:block;font-size:16px;font-weight:500}#co span{color:var(--soft)}#co span b{color:var(--ink)}
 @media(max-width:760px){#co{row-gap:44px}}
 </style>
-<section id="people" data-v="people"><div class="w"><h2>People</h2><div class="cards" id="cards"></div></div></section>
+<section id="people" data-v="people"><div class="ptop"><div class="w"><h2>People</h2><a class="lsu" href="https://www.lsu.edu/"><img src="logo/lsu-full-name-gold.png" width="1607" height="700" alt="LSU, Louisiana State University"></a></div></div><div class="w"><div class="cards" id="cards"></div></div></section>
 <section data-v="person"><div class="w" id="person"></div></section>
 <section id="collaborators" data-v="collaborators"><div class="w co"><h2 id="coh">Collaborators</h2><p>Each nucleus is a colleague, and each yellow track is a paper, editorial or letter that someone in the lab wrote with them. Select a nucleus to see the list.</p>
 <ul id="al" hidden></ul><div id="co"></div><p id="rest"></p></div></section>
