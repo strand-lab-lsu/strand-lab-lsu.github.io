@@ -31,7 +31,7 @@ jobs:
           git add index.html last-checked.txt
           git diff --cached --quiet || (git commit -m "Weekly publication update" && git push)
       - name: Collect the site
-        run: mkdir _site && cp -r index.html people.js news.js photos _site/
+        run: mkdir _site && cp -r index.html people.js news.js code.js photos _site/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
