@@ -1,5 +1,6 @@
 /* Our software. Each entry appears on the Code page, and in the Research panel named in "area".
-   area: "simulate" or "model".   parts: optional list of [name, what it does, link].
+   area: "simulate" or "model".   logo: "monas", "gsm2" or "".
+   parts: optional list of [name, what it does, link].
    To add a repository, copy one entry from { to }, and change the text between the quotes. Link only public repositories. */
 window.code = [
   {
@@ -19,7 +20,7 @@ window.code = [
   },
   {
     name: "GSM² Julia",
-    logo: "",
+    logo: "gsm2",
     area: "model",
     what: "Simulates the chain from an ion beam to a population of cells: energy deposition, DNA damage and repair with GSM², then cell cycle, division, migration and delayed death. Built for tumor spheroids, and works on any 3D arrangement of cells.",
     language: "Julia",
