@@ -19,7 +19,7 @@ Edit a file on GitHub with the pencil button and commit. The site republishes in
 | A collaborator's name or institution | `index.html`: the `const co=` list |
 | Past students | `index.html`: the `const alumni=` list |
 | People: text, photos, links, new members | `people.js`; pictures go in the `photos` folder |
-| Conferences, visits, LinkedIn links and posts | `news.js` |
+| Conferences, visits, awards, LinkedIn links and posts | `news.js` |
 | Software and repository links | `code.js` |
 | LSU logo | Official file: `logo/lsu-full-name-gold.png`. Do not edit, recolor or combine it with other logos |
 | "Latest", projects | `index.html`: search for the text you see on the page |

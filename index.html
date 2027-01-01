@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>STRAND Lab</title>
-<meta name="claude:search" content="Website of STRAND Lab, a joint radiation biophysics lab at Louisiana State University, led by Marta Missiaggia and Francesco G. Cordoni. Covers microdosimetry, radiation transport and stochastic radiobiological modeling, with separate tabs for research, an interactive damage model, a searchable publication list, open code, people with their own pages, collaborators, news with upcoming conferences and LinkedIn posts, funding and contact details. Dark teal and white with yellow and salmon pink accents and light type.">
+<meta name="claude:search" content="Website of STRAND Lab, a joint radiation biophysics lab at Louisiana State University, led by Marta Missiaggia and Francesco G. Cordoni. Covers microdosimetry, radiation transport and stochastic radiobiological modeling, with separate tabs for research, an interactive damage model, a searchable publication list, open code, people with their own pages, collaborators, news with upcoming conferences, awards and LinkedIn posts, funding and contact details. Dark teal and white with yellow and salmon pink accents and light type.">
 <meta name="description" content="A joint LSU lab on experimental and computational radiation transport, microdosimetry, and mathematical modeling of radiation damage.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%23022e36%22/%3E%3Cg%20transform=%22translate(6.4%206.4)%20scale(.8)%22%3E%3Cpath%20d=%22M43.31%2015.23A12.2%2012.2%200%201%200%2024.16%2029.15%22%20fill=%22none%22%20stroke=%22%23ffffff%22%20stroke-width=%226.4%22/%3E%3Ccircle%20cx=%2243.31%22%20cy=%2215.23%22%20r=%223.2%22%20fill=%22%23ffffff%22/%3E%3Cpath%20d=%22M20.69%2048.77A12.2%2012.2%200%201%200%2039.84%2034.85%22%20fill=%22none%22%20stroke=%22%23ffffff%22%20stroke-width=%226.4%22/%3E%3Ccircle%20cx=%2220.69%22%20cy=%2248.77%22%20r=%223.2%22%20fill=%22%23ffffff%22/%3E%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%225%22%20fill=%22%23ffd83d%22/%3E%3C/g%3E%3C/svg%3E">
@@ -148,6 +148,7 @@ nav a.home{display:flex;align-items:center;gap:8px;letter-spacing:.02em;font-siz
 <style>
 .ev{list-style:none;margin:36px 0 0;padding:0}.ev li{border-top:1px solid var(--line);padding-block:22px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:4px 32px}.ev time{font-size:20px;font-weight:300}.ev b{font-weight:400;font-size:24px;line-height:1.25;display:block}.ev .who{color:var(--soft)}
 #past:not(:empty){margin-top:48px}#past .ev b{font-size:19px}#past .ev time{font-size:17px}#past .ev{margin-top:20px}
+#awards{background:light-dark(#fff1b8,#0b343b)}.aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:40px 48px;margin-top:36px}.aw article{display:grid;gap:6px;align-content:start;border-top:2px solid var(--ink);padding-top:16px}.aw img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-bottom:8px}.aw h3{font-size:26px;font-weight:300}.aw a{color:var(--ink)}.aw .wh{font-size:19px;font-weight:500}
 #social{background:var(--tint)}#social .note{color:var(--ink)}.li{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.li a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:99px;background:#022e36;color:#fff;text-decoration:none}.li a:hover{text-decoration:underline}
 .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:28px;margin-top:36px}.posts iframe{width:100%;height:560px;border:0;border-radius:12px;background:#fff;display:block}.posts a{display:inline-block;margin-top:8px;color:var(--ink)}
 .posts:empty{display:none}
@@ -155,6 +156,7 @@ nav a.home{display:flex;align-items:center;gap:8px;letter-spacing:.02em;font-siz
 </style>
 <section id="events" data-v="news"><div class="w"><h2>Where you will find us</h2><p style="margin-top:16px">Conferences we will attend and places we will visit. If you will be there too, write to us and let's meet.</p>
 <div id="next"></div><div id="past"></div></div></section>
+<section id="awards" data-v="news"><div class="w"><h2>Awards and good news</h2><div id="aw" class="aw"></div></div></section>
 <section id="social" data-v="news"><div class="w"><h2>Find us on LinkedIn</h2><div id="li" class="li"></div><div id="posts" class="posts"></div></div></section>
 
 <style>
@@ -308,6 +310,8 @@ const ahead=evs.filter(e=>day(e.to||e.from)>=now).sort((a,b)=>day(a.from)-day(b.
 const evList=l=>'<ul class="ev">'+l.map(e=>`<li><time>${esc(when(e))}</time><div><b>${web(e.link)?`<a href="${esc(e.link)}">${esc(e.what)}</a>`:esc(e.what)}</b>${esc(e.where||'')}${e.who?`<br><span class="who">Who: ${esc(e.who)}</span>`:''}${e.note?`<br>${esc(e.note)}`:''}</div></li>`).join('')+'</ul>';
 $('next').innerHTML=ahead.length?evList(ahead):'<ul class="ev"><li><time>2027</time><div><b>Dates coming soon</b></div></li></ul>';
 if(gone.length)$('past').innerHTML='<h3>Past</h3>'+evList(gone);
+const aw=(window.awards||[]).filter(a=>a&&a.what&&/^\d{4}-\d\d/.test(a.date)).sort((a,b)=>b.date.localeCompare(a.date));
+$('aw').innerHTML=aw.length?aw.map(a=>{const m=(window.people||[]).find(x=>x.name===a.who);return `<article>${a.photo?`<img src="${esc(a.photo)}" alt="" loading="lazy">`:''}<time class="note" style="color:inherit">${esc(D(day(a.date.slice(0,7)+'-01'),{month:'long',year:'numeric'}))}</time><h3>${web(a.link)?`<a href="${esc(a.link)}">${esc(a.what)}</a>`:esc(a.what)}</h3>${a.who?`<p class="wh">${m?`<a href="#${esc(m.id)}">${esc(a.who)}</a>`:esc(a.who)}</p>`:''}${a.note?`<p>${esc(a.note)}</p>`:''}</article>`}).join(''):'<p>Prizes, grants, defenses and other milestones from our group will appear here.</p>';
 $('li').innerHTML=(window.linkedin||[]).filter(l=>web(l[1])).map(l=>`<a href="${esc(l[1])}">${esc(l[0])}</a>`).join('');
 const urn=u=>{const m=/(activity|share|ugcPost)[:-](\d{10,})/.exec(decodeURIComponent(u));return m?`urn:li:${m[1]}:${m[2]}`:''};
 const posts=(window.posts||[]).map(u=>[web(u),urn(u)]).filter(x=>x[0]&&x[1]);
