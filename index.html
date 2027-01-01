@@ -116,14 +116,19 @@ nav a.home{display:flex;align-items:center;gap:8px;letter-spacing:.02em;font-siz
 <section id="code" data-v="code"><div class="w"><h2>Code</h2><p style="margin-top:16px">The software behind our papers, free to read and try. If you use it, please cite the paper that goes with it.</p><div id="sw"></div></div></section>
 
 <style>
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px;margin-top:44px}
-.card{color:var(--ink);text-decoration:none;display:grid;gap:4px;align-content:start}.card b{font-weight:400;font-size:24px;line-height:1.2;letter-spacing:-.01em;margin-top:12px}.card:hover b{text-decoration:underline;text-decoration-thickness:1px}.card>span{color:var(--soft);font-size:16px;line-height:1.4}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:64px 32px;margin-top:44px}
+/* First row: the two PIs, photo with text beside it. Everyone's photo is the same size. */
+.card .tx{display:grid;gap:4px;align-content:start}.card .tx span{color:var(--soft);font-size:16px;line-height:1.4}.card .in{margin-top:10px}
+@media(min-width:901px){.card.lead{grid-column:span 2;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start}.card.lead b{margin-top:0;font-size:30px;font-weight:300}}
+@media(max-width:1100px){.card .in{display:none}}
+.card{color:var(--ink);text-decoration:none;display:grid;gap:4px;align-content:start}.card b{font-weight:400;font-size:24px;line-height:1.2;letter-spacing:-.01em;margin-top:12px}.card:hover b{text-decoration:underline;text-decoration-thickness:1px}
 .ph{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;display:grid;place-items:center;font-size:clamp(44px,7vw,84px);font-weight:300;letter-spacing:-.03em}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph.c0{background:#0c5964;color:#fff}.ph.c1{background:#ffc9c1;color:#022e36}.ph.c2{background:#ffe680;color:#022e36}
 .pi{position:absolute;left:12px;bottom:12px;background:#fff;color:#022e36;font-size:14px;font-weight:500;letter-spacing:0;line-height:1;white-space:nowrap;padding:8px 12px;border-radius:99px}
 .one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:36px 72px;margin-top:28px;align-items:start}.one h2+p{font-size:20px;margin-top:10px;color:var(--soft)}
 .one dl{margin:32px 0 0}.one dl div{border-top:1px solid var(--line);padding-block:18px 22px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 24px}.one dt{font-weight:500}.one dd{margin:0;max-width:62ch}.one dd.no{color:var(--soft)}.one dd ul{margin:0;padding:0;list-style:none}.one dd li{padding-bottom:12px}.one dd a+a{margin-left:20px}
-@media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}.card b{font-size:20px}.pi{left:8px;bottom:8px;font-size:13px;padding:7px 10px}.one{grid-template-columns:minmax(0,1fr)}.one .ph{max-width:280px}.one dl div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}}
+@media(max-width:760px){.card b{font-size:20px}.pi{left:8px;bottom:8px;font-size:13px;padding:7px 10px}.one{grid-template-columns:minmax(0,1fr)}.one .ph{max-width:280px}.one dl div{grid-template-columns:minmax(0,1fr)}}
 .co p{margin-top:12px}#al{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 32px}#al[hidden]{display:none}#al b{display:block}
 #co{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(136px,30%),1fr));gap:22px 12px;margin-top:32px;padding-bottom:26px}
 #co button{border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;align-content:start;gap:7px;text-align:center;line-height:1.25;border-radius:8px}#co button:nth-child(even){transform:translateY(24px)}
@@ -277,8 +282,8 @@ if(alumni.length){$('coh').textContent='Past students and collaborators';$('al')
 
 /* ---------- People: the text lives in people.js ---------- */
 const team=window.people||[];
-const photo=(p,i)=>`<div class="ph c${[0,1,2,1,2,0][i%6]}"><span aria-hidden="true">${esc(p.name.split(' ').filter(w=>!/\.$/.test(w)).map(w=>w[0]).join(''))}</span>${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}">`:''}${p.pi?'<span class="pi">Principal Investigator</span>':''}</div>`;
-$('cards').innerHTML=team.map((p,i)=>`<a class="card" href="#${esc(p.id)}">${photo(p,i)}<b>${esc(p.name)}</b><span>${esc(p.role)}</span></a>`).join('');
+const photo=(p,i)=>`<div class="ph c${i%3}"><span aria-hidden="true">${esc(p.name.split(' ').filter(w=>!/\.$/.test(w)).map(w=>w[0]).join(''))}</span>${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}">`:''}${p.pi?'<span class="pi">Principal Investigator</span>':''}</div>`;
+$('cards').innerHTML=team.map((p,i)=>`<a class="card${p.pi?' lead':''}" href="#${esc(p.id)}">${photo(p,i)}<div class="tx"><b>${esc(p.name)}</b><span>${esc(p.role)}</span>${p.pi&&p.interests?`<span class="in">${esc(p.interests)}</span>`:''}</div></a>`).join('');
 function person(p){
   const row=(t,v)=>`<div><dt>${t}</dt><dd${v?'':' class="no"'}>${v||'Coming soon'}</dd></div>`,mine=p.author?pubs.filter(x=>x.a.includes(p.author)):[];
   $('person').innerHTML=`<a href="#people">All people</a><div class="one">${photo(p,team.indexOf(p))}<div><h2>${esc(p.name)}</h2><p>${esc(p.role)}</p><dl>`+
