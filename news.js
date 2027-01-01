@@ -10,8 +10,8 @@ window.events = [
 /* LinkedIn page addresses. Leave "" to hide one. */
 window.linkedin = [
   ["STRAND Lab", ""],
-  ["Marta Missiaggia", ""],
-  ["Francesco G. Cordoni", ""]
+  ["Marta Missiaggia", "https://www.linkedin.com/in/marta-missiaggia-7b1210251/"],
+  ["Francesco G. Cordoni", "https://www.linkedin.com/in/francesco-giuseppe-cordoni-009a1025a/"]
 ];
 
 /* Posts to show, newest first. On LinkedIn open the post's three-dot menu, choose "Copy link to post",

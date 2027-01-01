@@ -15,7 +15,7 @@ window.people = [
     interests: "Experimental microdosimetry, radiation quality, Monte Carlo transport, biophysical modeling, AI for outcome prediction",
     education: "PhD in Physics, University of Trento, 2022",
     email: "Marta.Missiaggia@lsu.edu",
-    links: [["LSU profile", "https://www.lsu.edu/physics/people/faculty/missiaggia.php"], ["ORCID", "https://orcid.org/0000-0002-2896-0981"]],
+    links: [["LSU profile", "https://www.lsu.edu/physics/people/faculty/missiaggia.php"], ["ORCID", "https://orcid.org/0000-0002-2896-0981"], ["LinkedIn", "https://www.linkedin.com/in/marta-missiaggia-7b1210251/"]],
     author: "Missiaggia M"
   },
   {
@@ -28,7 +28,7 @@ window.people = [
     interests: "Stochastic differential equations, interacting particle systems, neural operators and surrogates, uncertainty quantification, digital twins",
     education: "PhD in Mathematics, University of Trento, 2016",
     email: "francesco.cordoni@lsu.edu",
-    links: [["LSU profile", "https://www.lsu.edu/eng/cee/people/cordoni.php"], ["ORCID", "https://orcid.org/0000-0002-1295-7884"]],
+    links: [["LSU profile", "https://www.lsu.edu/eng/cee/people/cordoni.php"], ["ORCID", "https://orcid.org/0000-0002-1295-7884"], ["LinkedIn", "https://www.linkedin.com/in/francesco-giuseppe-cordoni-009a1025a/"]],
     author: "Cordoni FG"
   },
   {

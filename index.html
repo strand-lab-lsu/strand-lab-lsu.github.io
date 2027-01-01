@@ -140,11 +140,12 @@ nav a.home{display:flex;align-items:center;gap:8px;letter-spacing:.02em;font-siz
 #past:not(:empty){margin-top:48px}#past .ev b{font-size:19px}#past .ev time{font-size:17px}#past .ev{margin-top:20px}
 #social{background:var(--tint)}#social .note{color:var(--ink)}.li{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.li a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:99px;background:#022e36;color:#fff;text-decoration:none}.li a:hover{text-decoration:underline}
 .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:28px;margin-top:36px}.posts iframe{width:100%;height:560px;border:0;border-radius:12px;background:#fff;display:block}.posts a{display:inline-block;margin-top:8px;color:var(--ink)}
+.posts:empty{display:none}
 @media(max-width:700px){.ev li{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="events" data-v="news"><div class="w"><h2>Where you will find us</h2><p style="margin-top:16px">Conferences we will attend and places we will visit. If you will be there too, write to us and let's meet.</p>
 <div id="next"></div><div id="past"></div></div></section>
-<section id="social" data-v="news"><div class="w"><h2>On LinkedIn</h2><div id="li" class="li"></div><div id="posts" class="posts"></div><p id="nopost" style="margin-top:20px" hidden>Posts coming soon.</p></div></section>
+<section id="social" data-v="news"><div class="w"><h2>Find us on LinkedIn</h2><div id="li" class="li"></div><div id="posts" class="posts"></div></div></section>
 
 <style>
 .fund{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px}.fund ul{list-style:none;margin:0;padding:0}.fund li{border-top:1px solid var(--line);padding-block:20px 26px}.fund li b{font-size:20px;font-weight:400;display:block;line-height:1.3}
@@ -299,7 +300,7 @@ $('next').innerHTML=ahead.length?evList(ahead):'<ul class="ev"><li><time>2027</t
 if(gone.length)$('past').innerHTML='<h3>Past</h3>'+evList(gone);
 $('li').innerHTML=(window.linkedin||[]).filter(l=>web(l[1])).map(l=>`<a href="${esc(l[1])}">${esc(l[0])}</a>`).join('');
 const urn=u=>{const m=/(activity|share|ugcPost)[:-](\d{10,})/.exec(decodeURIComponent(u));return m?`urn:li:${m[1]}:${m[2]}`:''};
-const posts=(window.posts||[]).map(u=>[web(u),urn(u)]).filter(x=>x[0]&&x[1]);$('nopost').hidden=!!posts.length;
+const posts=(window.posts||[]).map(u=>[web(u),urn(u)]).filter(x=>x[0]&&x[1]);
 let shown=false;const showPosts=()=>{if(shown)return;shown=true;$('posts').innerHTML=posts.map(x=>`<div><iframe loading="lazy" title="LinkedIn post" src="https://www.linkedin.com/embed/feed/update/${esc(x[1])}"></iframe><a href="${esc(x[0])}">Open on LinkedIn</a></div>`).join('')};   // loaded only when News is opened
 /* ---------- Code: the text lives in code.js ---------- */
 const marks={monas:`<svg class="mk" viewBox="5 11 54 44" aria-hidden="true"><path d="M11 49V17L25.79 32.49M53 49V17L38.21 32.49" stroke="currentColor" fill="none" stroke-width="6.4" stroke-linejoin="round"/><circle cx="11" cy="49" r="3.2" fill="currentColor"/><circle cx="53" cy="49" r="3.2" fill="currentColor"/><circle cx="32" cy="39" r="5" fill="var(--pink)"/></svg>`},soft=(window.code||[]).filter(c=>c&&c.name&&web(c.link));
